@@ -1,0 +1,12 @@
+/// A feature flag: its [key] in the vendor's console and the [defaultValue]
+/// the app uses when the vendor has no value (not fetched yet, missing key, or
+/// a value of the wrong type).
+///
+/// Declare every flag once in the `AppFlags` catalog. [T] is `bool`, `String`
+/// or `int`.
+class FeatureFlag<T extends Object> {
+  const FeatureFlag({required this.key, required this.defaultValue});
+
+  final String key;
+  final T defaultValue;
+}

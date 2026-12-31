@@ -1,0 +1,19 @@
+import 'package:feature_flags/provider/flags_provider.dart';
+
+/// Has no values: every flag falls back to its default. Use it until a vendor
+/// is plugged in.
+class NoOpFlagsProvider implements FlagsProvider {
+  const NoOpFlagsProvider();
+
+  @override
+  bool? boolValue(String key) => null;
+
+  @override
+  String? stringValue(String key) => null;
+
+  @override
+  int? intValue(String key) => null;
+
+  @override
+  Future<void> refresh() async {}
+}

@@ -1,0 +1,40 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:navigation/routing/app_route.dart';
+import 'package:navigation/routing/feature_navigation.dart';
+
+/// Assembles the app's [GoRouter] from every registered [FeatureNavigation].
+///
+/// Static routes sort before parametrized ones, so `/orders/new` is never
+/// swallowed by `/orders/:id`.
+abstract final class NavigationGraph {
+  static GoRouter build({
+    required List<FeatureNavigation> navigations,
+    AppRoute? initialPath,
+    Object? initialArgs,
+    List<NavigatorObserver> observers = const [],
+  }) {
+    final routes = [for (final navigation in navigations) ...navigation.routes];
+    return GoRouter(
+      initialLocation: initialPath?.path,
+      initialExtra: initialArgs,
+      observers: observers,
+      routes: sortRoutes(routes),
+    );
+  }
+
+  /// Orders [routes] so static paths come before parametrized ones.
+  static List<RouteBase> sortRoutes(List<RouteBase> routes) {
+    final sorted = List<RouteBase>.of(routes);
+    sorted.sort((a, b) {
+      if (a is GoRoute && b is GoRoute) {
+        final aHasParam = a.path.contains(':');
+        final bHasParam = b.path.contains(':');
+        if (aHasParam && !bHasParam) return 1;
+        if (!aHasParam && bHasParam) return -1;
+      }
+      return 0;
+    });
+    return sorted;
+  }
+}

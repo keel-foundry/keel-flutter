@@ -1,0 +1,24 @@
+name: {{app}}_design_system_sample_app
+description: "Storybook: a browsable catalog of the design_system components."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Internal Dependencies
+  design_system:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

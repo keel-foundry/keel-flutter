@@ -1,0 +1,25 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+
+import 'pages/catalog_page.dart';
+
+void main() => runApp(const DesignSystemSampleApp());
+
+/// The storybook: lists every component of the design system and shows its
+/// variants. Run it from this directory with `flutter run`.
+class DesignSystemSampleApp extends StatelessWidget {
+  const DesignSystemSampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Design System Storybook',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: {{ds}}Colors.primary),
+        useMaterial3: true,
+      ),
+      home: const CatalogPage(),
+    );
+  }
+}

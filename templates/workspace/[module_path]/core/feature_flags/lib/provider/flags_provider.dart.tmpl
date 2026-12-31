@@ -1,0 +1,20 @@
+/// The contract between the app and a remote-config vendor.
+///
+/// Features never see it: they read flags through `FeatureFlags`. To use a
+/// vendor, implement this interface in the app (for example
+/// `FirebaseFlagsProvider` or `LaunchDarklyFlagsProvider`) and register it in the
+/// app module.
+///
+/// Each getter returns the vendor's value for [key], or null when there is none
+/// or it has another type. Reads are synchronous: fetch and activate values in
+/// [refresh], typically once at startup.
+abstract interface class FlagsProvider {
+  bool? boolValue(String key);
+
+  String? stringValue(String key);
+
+  int? intValue(String key);
+
+  /// Fetches the latest values from the vendor. Must not throw.
+  Future<void> refresh();
+}

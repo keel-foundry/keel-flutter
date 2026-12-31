@@ -1,0 +1,11 @@
+/// The kind of element an interaction event refers to.
+enum ContentType {
+  button('button'),
+  card('card'),
+  link('link'),
+  ;
+
+  const ContentType(this.value);
+
+  final String value;
+}

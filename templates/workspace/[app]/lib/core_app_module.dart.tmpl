@@ -1,0 +1,44 @@
+import 'package:analytics/analytics.dart';
+import 'package:common/common.dart';
+import 'package:feature_flags/feature_flags.dart';
+import 'package:flutter/foundation.dart';
+import 'package:network/network.dart';
+import 'package:observability/observability.dart';
+
+/// The app-wide registrations. Features resolve these from the root scope.
+///
+/// This is the one place that knows which vendor is in use. To plug a vendor,
+/// implement the provider contract (`AnalyticsProvider`, `ObservabilityProvider`,
+/// `FlagsProvider`) in this app and register it below. No feature changes.
+class CoreAppModule extends AppModule {
+  /// Base URL of the API. Override with
+  /// `--dart-define=API_BASE_URL=https://api.example.com`.
+  static const _apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://api.example.com',
+  );
+
+  @override
+  void register(GetIt getIt) {
+    getIt
+      ..registerLazySingleton<Dio>(() => NetworkClient.create(baseUrl: _apiBaseUrl))
+      ..registerLazySingleton<SessionCache>(InMemorySessionCache.new)
+      // Product analytics. Replace with your vendor's provider.
+      ..registerLazySingleton<AnalyticsProvider>(
+        () => kDebugMode
+            ? const DebugPrintAnalyticsProvider()
+            : const NoOpAnalyticsProvider(),
+      )
+      // Engineering logs. Replace with your vendor's provider.
+      ..registerLazySingleton<ObservabilityProvider>(
+        () => kDebugMode
+            ? const DebugPrintObservabilityProvider()
+            : const NoOpObservabilityProvider(),
+      )
+      // Feature flags. Replace with your vendor's provider.
+      ..registerLazySingleton<FlagsProvider>(() => const NoOpFlagsProvider())
+      ..registerLazySingleton<FeatureFlags>(
+        () => FeatureFlags(provider: getIt<FlagsProvider>()),
+      );
+  }
+}

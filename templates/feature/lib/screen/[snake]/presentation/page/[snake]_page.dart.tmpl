@@ -1,0 +1,40 @@
+import 'package:common/common.dart';
+import 'package:flutter/material.dart';
+
+import '../../di/{{snake}}_module.dart';
+import '../state/{{snake}}_state.dart';
+import '../viewmodel/{{snake}}_view_model.dart';
+
+class {{pascal}}Page extends StatelessWidget {
+  const {{pascal}}Page({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FeatureProvider<{{pascal}}ViewModel>(
+      module: {{pascal}}Module.instance,
+      onReady: (viewModel) => viewModel.getPageContent(),
+      child: Scaffold(
+        body: BlocBuilder<{{pascal}}ViewModel, {{pascal}}State>(
+          builder: (context, state) {
+            if (state.loading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            final model = state.model;
+            if (model == null) {
+              return Center(
+                child: TextButton(
+                  onPressed: () =>
+                      context.read<{{pascal}}ViewModel>().getPageContent(),
+                  child: const Text('Retry'),
+                ),
+              );
+            }
+
+            return Center(child: Text(model.title));
+          },
+        ),
+      ),
+    );
+  }
+}

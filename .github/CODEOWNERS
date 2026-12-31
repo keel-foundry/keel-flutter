@@ -1,0 +1,8 @@
+# Review requests: the maintainers team is asked to review every pull request.
+# Approval is not required by default (see docs/repository-settings.md), so
+# maintainers can merge their own pull requests; only people outside the
+# organization are blocked, because they have no write access.
+#
+# The owner is a team of the organization, so no personal account is named here.
+
+* @keel-foundry/maintainers

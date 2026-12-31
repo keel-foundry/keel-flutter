@@ -1,0 +1,14 @@
+import 'package:common/common.dart';
+
+part '{{snake}}_response.freezed.dart';
+part '{{snake}}_response.g.dart';
+
+@freezed
+abstract class {{pascal}}Response with _${{pascal}}Response {
+  const factory {{pascal}}Response({
+    @JsonKey(name: 'title') String? title,
+  }) = _{{pascal}}Response;
+
+  factory {{pascal}}Response.fromJson(Map<String, dynamic> json) =>
+      _${{pascal}}ResponseFromJson(json);
+}

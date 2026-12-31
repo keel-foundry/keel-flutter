@@ -1,0 +1,60 @@
+import 'package:common/cache/session_cache.dart';
+import 'package:common/cache/session_cache_key.dart';
+
+/// [SessionCache] kept in memory only: nothing survives the app process.
+final class InMemorySessionCache implements SessionCache {
+  InMemorySessionCache({DateTime Function()? now}) : _now = now ?? DateTime.now;
+
+  final DateTime Function() _now;
+  final Map<String, _Entry> _entries = {};
+  SessionToken _session = SessionToken();
+
+  @override
+  SessionToken get session => _session;
+
+  @override
+  T? read<T extends Object>(SessionCacheKey<T> key) {
+    final entry = _entries[key.name];
+    if (entry == null) return null;
+
+    final duration = key.duration;
+    if (duration != null && _now().difference(entry.storedAt) >= duration) {
+      _entries.remove(key.name);
+      return null;
+    }
+
+    // A key reused with another type reads as a miss: a collision is a bug,
+    // but it must not crash the screen that hit it.
+    final value = entry.value;
+    return value is T ? value : null;
+  }
+
+  @override
+  void write<T extends Object>({
+    required SessionCacheKey<T> key,
+    required T value,
+    required SessionToken session,
+  }) {
+    // A value fetched before a sign-out belongs to the previous user.
+    if (!identical(session, _session)) return;
+    _entries[key.name] = _Entry(value: value, storedAt: _now());
+  }
+
+  @override
+  void remove(SessionCacheKey<Object> key) {
+    _entries.remove(key.name);
+  }
+
+  @override
+  void clear() {
+    _entries.clear();
+    _session = SessionToken();
+  }
+}
+
+final class _Entry {
+  const _Entry({required this.value, required this.storedAt});
+
+  final Object value;
+  final DateTime storedAt;
+}

@@ -1,0 +1,64 @@
+import 'package:common/common.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const key = SessionCacheKey<String>('greeting');
+  late InMemorySessionCache cache;
+
+  setUp(() {
+    cache = InMemorySessionCache();
+  });
+
+  group('InMemorySessionCache', () {
+    group('GIVEN a value written in the current session', () {
+      group('WHEN it is read', () {
+        test('THEN it returns the value', () {
+          // Arrange
+          cache.write(key: key, value: 'hello', session: cache.session);
+
+          // Act & Assert
+          expect(cache.read(key), 'hello');
+        });
+      });
+    });
+
+    group('GIVEN the user signed out after the fetch started', () {
+      group('WHEN the late value is written', () {
+        test('THEN it is dropped', () {
+          // Arrange
+          final session = cache.session;
+          cache.clear();
+
+          // Act
+          cache.write(key: key, value: 'late', session: session);
+
+          // Assert
+          expect(cache.read(key), isNull);
+        });
+      });
+    });
+
+    group('GIVEN a value older than its duration', () {
+      group('WHEN it is read', () {
+        test('THEN it is treated as a miss', () {
+          // Arrange
+          var now = DateTime(2026);
+          final expiring = InMemorySessionCache(now: () => now);
+          const shortKey = SessionCacheKey<String>(
+            'short',
+            duration: Duration(minutes: 1),
+          );
+          expiring.write(
+            key: shortKey,
+            value: 'value',
+            session: expiring.session,
+          );
+          now = now.add(const Duration(minutes: 2));
+
+          // Act & Assert
+          expect(expiring.read(shortKey), isNull);
+        });
+      });
+    });
+  });
+}

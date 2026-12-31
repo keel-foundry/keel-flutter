@@ -1,0 +1,55 @@
+import 'package:common/common.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:{{snake}}/screen/{{snake}}/data/datasource/{{snake}}_local_data_source_impl.dart';
+import 'package:{{snake}}/screen/{{snake}}/domain/model/{{snake}}_model.dart';
+
+void main() {
+  late {{pascal}}LocalDataSourceImpl dataSource;
+  late SessionCache cache;
+
+  const model = {{pascal}}Model(title: 'title');
+
+  setUp(() {
+    cache = InMemorySessionCache();
+    dataSource = {{pascal}}LocalDataSourceImpl(cache: cache);
+  });
+
+  group('{{pascal}}LocalDataSourceImpl', () {
+    group('GIVEN nothing was stored', () {
+      group('WHEN it is read', () {
+        test('THEN it returns null', () {
+          // Act & Assert
+          expect(dataSource.read(), isNull);
+        });
+      });
+    });
+
+    group('GIVEN the content was stored in this session', () {
+      group('WHEN it is read', () {
+        test('THEN it returns the content', () {
+          // Arrange
+          dataSource.write(model, session: dataSource.session);
+
+          // Act & Assert
+          expect(dataSource.read(), model);
+        });
+      });
+    });
+
+    group('GIVEN the user signed out after the fetch started', () {
+      group('WHEN the late content is written', () {
+        test('THEN it is not stored', () {
+          // Arrange
+          final session = dataSource.session;
+          cache.clear();
+
+          // Act
+          dataSource.write(model, session: session);
+
+          // Assert
+          expect(dataSource.read(), isNull);
+        });
+      });
+    });
+  });
+}

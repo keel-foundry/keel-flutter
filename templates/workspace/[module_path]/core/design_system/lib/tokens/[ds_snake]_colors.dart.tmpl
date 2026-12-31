@@ -1,0 +1,38 @@
+import 'package:flutter/widgets.dart';
+
+/// Color tokens. Use these instead of raw colors at call sites; add a named
+/// token here when a component needs a color that does not exist yet.
+abstract final class {{ds}}Colors {
+  /// Brand primary: primary button and key accents.
+  static const Color primary = Color(0xFF2F6FED);
+
+  /// Pressed or darker variant of [primary].
+  static const Color primaryDark = Color(0xFF1F54BF);
+
+  /// Disabled variant of [primary].
+  static const Color primaryDisabled = Color(0xFFB9CBF6);
+
+  /// Default surface.
+  static const Color surface = Color(0xFFFFFFFF);
+
+  /// Primary text on light surfaces.
+  static const Color textPrimary = Color(0xFF16181D);
+
+  /// Secondary text: labels and captions.
+  static const Color textSecondary = Color(0xFF5E6573);
+
+  /// Placeholder text inside inputs.
+  static const Color textHint = Color(0xFF8A91A0);
+
+  /// Text and icons painted on [primary].
+  static const Color onPrimary = Color(0xFFFFFFFF);
+
+  /// Border color at rest.
+  static const Color border = Color(0xFFD9DCE3);
+
+  /// Border color when focused.
+  static const Color borderFocused = primary;
+
+  /// Error text and borders.
+  static const Color error = Color(0xFFD64550);
+}

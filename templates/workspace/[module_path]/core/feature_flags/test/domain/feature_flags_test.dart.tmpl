@@ -1,0 +1,63 @@
+import 'package:feature_flags/feature_flags.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const boolFlag = FeatureFlag<bool>(key: 'new_home', defaultValue: false);
+  const stringFlag = FeatureFlag<String>(key: 'banner_text', defaultValue: 'hi');
+
+  group('FeatureFlags', () {
+    group('GIVEN the provider serves a value', () {
+      group('WHEN the flag is read', () {
+        test('THEN it returns the served value', () {
+          // Arrange
+          final flags = FeatureFlags(provider: InMemoryFlagsProvider({'new_home': true}));
+
+          // Act & Assert
+          expect(flags.isEnabled(boolFlag), isTrue);
+        });
+      });
+    });
+
+    group('GIVEN the provider has no value or one of another type', () {
+      group('WHEN the flag is read', () {
+        test('THEN it returns the default', () {
+          // Arrange
+          final flags = FeatureFlags(
+            provider: InMemoryFlagsProvider({'banner_text': 42}),
+          );
+
+          // Act & Assert
+          expect(flags.isEnabled(boolFlag), isFalse);
+          expect(flags.stringOf(stringFlag), 'hi');
+        });
+      });
+    });
+
+    group('GIVEN no vendor is plugged in', () {
+      group('WHEN a flag is read', () {
+        test('THEN every flag uses its default', () {
+          // Arrange
+          const flags = FeatureFlags(provider: NoOpFlagsProvider());
+
+          // Act & Assert
+          expect(flags.isEnabled(boolFlag), isFalse);
+        });
+      });
+    });
+  });
+
+  group('AppFlags', () {
+    group('GIVEN the catalog', () {
+      group('WHEN its flags are listed', () {
+        test('THEN every key is non-empty and unique', () {
+          // Act
+          final keys = AppFlags.all.map((flag) => flag.key).toList();
+
+          // Assert
+          expect(keys.every((key) => key.isNotEmpty), isTrue);
+          expect(keys.toSet(), hasLength(keys.length));
+        });
+      });
+    });
+  });
+}

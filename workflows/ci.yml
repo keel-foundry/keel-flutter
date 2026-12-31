@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # comparing with the target branch needs the history
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Generate code
+        run: dart run melos generate
+      - name: Check formatting of changed files
+        env:
+          # The target branch of a pull request, or what was there before a push.
+          BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          if ! git rev-parse --verify --quiet "$BASE^{commit}" > /dev/null; then
+            echo "Nothing to compare with (new branch): formatting not checked."
+            exit 0
+          fi
+          changed=$(git diff --name-only --diff-filter=d "$BASE...HEAD" -- '*.dart')
+          files=$(printf '%s\n' "$changed" | grep -v -E '\.(g|freezed)\.dart$|^$' || true)
+          if [ -z "$files" ]; then echo "No Dart files changed."; exit 0; fi
+          printf '%s\n' "$files" | xargs -d '\n' dart format --output=none --set-exit-if-changed
+      - name: Analyze
+        run: dart run melos analyze
+      - name: Test
+        run: dart run melos test

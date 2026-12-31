@@ -1,0 +1,10 @@
+import 'package:common/common.dart';
+
+part '{{snake}}_model.freezed.dart';
+
+@freezed
+abstract class {{pascal}}Model with _${{pascal}}Model {
+  const factory {{pascal}}Model({
+    @Default('') String title,
+  }) = _{{pascal}}Model;
+}

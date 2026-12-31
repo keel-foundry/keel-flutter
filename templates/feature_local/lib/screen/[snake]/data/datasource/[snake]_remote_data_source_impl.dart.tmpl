@@ -1,0 +1,16 @@
+import 'package:common/common.dart';
+
+import '../response/{{snake}}_response.dart';
+import '../service/{{snake}}_service.dart';
+import '{{snake}}_remote_data_source.dart';
+
+final class {{pascal}}RemoteDataSourceImpl implements {{pascal}}RemoteDataSource {
+  const {{pascal}}RemoteDataSourceImpl({required this._service});
+
+  final {{pascal}}Service _service;
+
+  @override
+  Future<Result<{{pascal}}Response>> getContent() {
+    return runCatching(_service.getContent);
+  }
+}

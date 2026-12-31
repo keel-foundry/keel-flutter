@@ -1,0 +1,13 @@
+import 'package:analytics/provider/analytics_provider.dart';
+
+/// Sends nothing. Use it in release builds until a vendor is plugged in, and
+/// in tests.
+class NoOpAnalyticsProvider implements AnalyticsProvider {
+  const NoOpAnalyticsProvider();
+
+  @override
+  void logEvent({
+    required String name,
+    required Map<String, Object> parameters,
+  }) {}
+}

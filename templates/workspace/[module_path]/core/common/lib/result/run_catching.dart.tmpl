@@ -1,0 +1,20 @@
+import 'dart:core';
+import 'dart:core' as core;
+
+import 'package:common/result/result.dart';
+
+/// Runs [action] and wraps what it returns in a [Result], so a failure becomes
+/// a value instead of a thrown exception.
+Future<Result<T>> runCatching<T>(Future<T> Function() action) async {
+  try {
+    return Result.success(await action());
+  } on Exception catch (e) {
+    return Result.error(e);
+  } on core.Error catch (e) {
+    // Deserialization problems surface as a TypeError, which is not an
+    // Exception. Keep them inside the Result instead of an uncaught error.
+    // `core.Error` is the Dart error type: a bare `Error` here would be the
+    // Result's own Error case.
+    return Result.error(Exception('Failed to process response: $e'));
+  }
+}

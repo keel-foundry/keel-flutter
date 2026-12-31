@@ -1,0 +1,37 @@
+name: PR Standards
+
+# Checks the PR metadata against .github/pr-policy/policy.config.json.
+# Uses `pull_request` (not `pull_request_target`): the policy code comes from
+# the PR itself, so it must never run with secrets or a write token.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    env:
+      HEAD_REF: ${{ github.head_ref }}
+      BASE_REF: ${{ github.base_ref }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test the policy
+        run: node --test
+        working-directory: .github/pr-policy
+      - name: Branch name
+        run: node .github/pr-policy/src/cli.js branch
+      - name: Source and target branches
+        run: node .github/pr-policy/src/cli.js source-target
+      - name: PR title
+        run: node .github/pr-policy/src/cli.js title
+      - name: PR size
+        run: git diff --numstat "origin/$BASE_REF...HEAD" | node .github/pr-policy/src/cli.js size

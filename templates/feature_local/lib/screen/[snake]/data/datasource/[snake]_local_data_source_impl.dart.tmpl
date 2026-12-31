@@ -1,0 +1,25 @@
+import 'package:common/common.dart';
+
+import '../../domain/model/{{snake}}_model.dart';
+import '{{snake}}_local_data_source.dart';
+
+final class {{pascal}}LocalDataSourceImpl implements {{pascal}}LocalDataSource {
+  const {{pascal}}LocalDataSourceImpl({required this._cache});
+
+  final SessionCache _cache;
+
+  /// Without `duration` the content lives until sign-out. Set it when the
+  /// content can go stale during a session.
+  static const cacheKey = SessionCacheKey<{{pascal}}Model>('{{snake}}');
+
+  @override
+  {{pascal}}Model? read() => _cache.read(cacheKey);
+
+  @override
+  SessionToken get session => _cache.session;
+
+  @override
+  void write({{pascal}}Model model, {required SessionToken session}) {
+    _cache.write(key: cacheKey, value: model, session: session);
+  }
+}

@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+
+import '../tokens/{{ds_snake}}_colors.dart';
+import '../tokens/{{ds_snake}}_radius.dart';
+import '../tokens/{{ds_snake}}_spacing.dart';
+import '../tokens/{{ds_snake}}_typography.dart';
+
+/// The main call-to-action button. Disabled when [onPressed] is null.
+class {{ds}}PrimaryButton extends StatelessWidget {
+  const {{ds}}PrimaryButton({super.key, required this.label, this.onPressed});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: {{ds}}Colors.primary,
+          disabledBackgroundColor: {{ds}}Colors.primaryDisabled,
+          padding: const EdgeInsets.symmetric(vertical: {{ds}}Spacing.md),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular({{ds}}Radius.pill),
+          ),
+        ),
+        child: Text(label, style: {{ds}}Typography.button),
+      ),
+    );
+  }
+}

@@ -1,0 +1,9 @@
+/// Keys of the event parameters. Reuse a key before creating one, and never
+/// send personal data (document numbers, names, e-mails, phones, tokens).
+abstract final class AnalyticsParameter {
+  static const String screenName = 'screen_name';
+  static const String businessContext = 'business_context';
+  static const String componentName = 'component_name';
+  static const String contentType = 'content_type';
+  static const String itemId = 'item_id';
+}

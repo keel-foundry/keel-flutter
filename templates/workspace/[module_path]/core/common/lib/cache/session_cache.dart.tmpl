@@ -1,0 +1,51 @@
+import 'package:common/cache/session_cache_key.dart';
+
+/// In-memory values shared across feature scopes for the signed-in session.
+///
+/// It lives in the root scope, so a value survives a feature being disposed
+/// and remounted. The host clears it on sign-out, which keeps one user's data
+/// from reaching the next account signed in on the same device.
+///
+/// The cache only stores and serves values. Deciding when to read it and when
+/// to call the API belongs to the repository that owns the data:
+///
+/// ```dart
+/// final cached = _localDataSource.read();
+/// if (cached != null) return Result.success(cached);
+///
+/// final session = _localDataSource.session;
+/// final result = await _remoteDataSource.getContent();
+/// // ...map, then:
+/// _localDataSource.write(model, session: session);
+/// ```
+///
+/// Store immutable values: every reader gets the same instance.
+abstract interface class SessionCache {
+  /// The session values are written for. It changes on every [clear], so a
+  /// value fetched before a sign-out cannot be stored after it.
+  SessionToken get session;
+
+  /// The value under [key], or null when it was never stored, has expired or
+  /// was cleared.
+  T? read<T extends Object>(SessionCacheKey<T> key);
+
+  /// Stores [value] under [key] when [session] is still the current one, and
+  /// drops it otherwise. Read [session] before starting the fetch whose result
+  /// is being stored.
+  void write<T extends Object>({
+    required SessionCacheKey<T> key,
+    required T value,
+    required SessionToken session,
+  });
+
+  void remove(SessionCacheKey<Object> key);
+
+  /// Drops every value and starts a new [session].
+  void clear();
+}
+
+/// Identifies one signed-in session of a [SessionCache]. Opaque: two tokens
+/// are the same session only when they are the same instance.
+final class SessionToken {
+  SessionToken();
+}

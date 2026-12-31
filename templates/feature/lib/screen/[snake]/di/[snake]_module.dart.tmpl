@@ -1,0 +1,48 @@
+import 'package:analytics/analytics.dart';
+import 'package:common/common.dart';
+import 'package:network/network.dart';
+import 'package:tracking/tracking.dart';
+
+{{#if local_source}}
+import '../data/datasource/{{snake}}_local_data_source_impl.dart';
+import '../data/datasource/{{snake}}_remote_data_source_impl.dart';
+{{/if}}
+import '../data/repository/{{snake}}_repository_impl.dart';
+import '../data/service/{{snake}}_service.dart';
+import '../presentation/viewmodel/{{snake}}_view_model.dart';
+
+class {{pascal}}Module extends FeatureModule {
+  {{pascal}}Module._();
+
+  static final {{pascal}}Module instance = {{pascal}}Module._();
+
+  @override
+  String get scopeName => '{{snake}}';
+
+  @override
+  void register(GetIt getIt) {
+    getIt.registerLazySingleton<{{pascal}}ViewModel>(() {
+      return {{pascal}}ViewModel(
+{{#if local_source}}
+        repository: {{pascal}}RepositoryImpl(
+          localDataSource: {{pascal}}LocalDataSourceImpl(
+            cache: getIt<SessionCache>(),
+          ),
+          remoteDataSource: {{pascal}}RemoteDataSourceImpl(
+            service: {{pascal}}Service(getIt<Dio>()),
+          ),
+        ),
+{{else}}
+        repository: {{pascal}}RepositoryImpl(
+          service: {{pascal}}Service(getIt<Dio>()),
+        ),
+{{/if}}
+        tracking: ScreenScopedTracking.fromScope(
+          getIt: getIt,
+          screenName: scopeName,
+          businessContext: BusinessContext.{{business_context}},
+        ),
+      );
+    });
+  }
+}

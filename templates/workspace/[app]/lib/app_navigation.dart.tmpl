@@ -1,0 +1,13 @@
+import 'package:navigation/navigation.dart';
+
+import 'welcome_page.dart';
+
+class AppNavigation implements FeatureNavigation {
+  @override
+  List<RouteBase> get routes => [
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const WelcomePage(),
+    ),
+  ];
+}

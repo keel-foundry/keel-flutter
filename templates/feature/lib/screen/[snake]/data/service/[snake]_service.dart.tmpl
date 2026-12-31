@@ -1,0 +1,13 @@
+import 'package:network/network.dart';
+
+import '../response/{{snake}}_response.dart';
+
+part '{{snake}}_service.g.dart';
+
+@RestApi()
+abstract class {{pascal}}Service {
+  factory {{pascal}}Service(Dio dio) = _{{pascal}}Service;
+
+  @GET('/{{snake}}')
+  Future<{{pascal}}Response> getContent();
+}

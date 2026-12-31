@@ -1,0 +1,56 @@
+import 'package:analytics/analytics.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:observability/observability.dart';
+import 'package:tracking/tracking.dart';
+
+void main() {
+  late GetIt getIt;
+
+  setUp(() {
+    getIt = GetIt.asNewInstance()
+      ..registerSingleton<AnalyticsProvider>(const NoOpAnalyticsProvider())
+      ..registerSingleton<ObservabilityProvider>(const NoOpObservabilityProvider());
+  });
+
+  group('ScreenScopedTracking', () {
+    group('GIVEN the providers are registered', () {
+      group('WHEN it is built from the scope', () {
+        test('THEN analytics and observability carry the screen name', () {
+          // Act
+          final tracking = ScreenScopedTracking.fromScope(
+            getIt: getIt,
+            screenName: 'orders',
+            businessContext: BusinessContext.general,
+          );
+
+          // Assert
+          expect(tracking.analytics.screenName, 'orders');
+          expect(tracking.observability.screenName, 'orders');
+        });
+      });
+    });
+  });
+
+  group('ComponentScopedTracking', () {
+    group('GIVEN a component', () {
+      group('WHEN it is bound to a host screen', () {
+        test('THEN both trackers use the host screen name', () {
+          // Arrange
+          final component = ComponentScopedTracking.fromScope(
+            getIt: getIt,
+            businessContext: BusinessContext.general,
+            componentName: 'banners',
+          );
+
+          // Act
+          final tracking = component.bindToScreen('home');
+
+          // Assert
+          expect(tracking.analytics.screenName, 'home');
+          expect(tracking.observability.screenName, 'home');
+        });
+      });
+    });
+  });
+}

@@ -1,0 +1,36 @@
+import 'package:analytics/analytics.dart';
+import 'package:common/common.dart';
+import 'package:tracking/tracking.dart';
+
+import '../../domain/repository/{{snake}}_repository.dart';
+import '../state/{{snake}}_state.dart';
+
+class {{pascal}}ViewModel extends Cubit<{{pascal}}State> {
+  {{pascal}}ViewModel({
+    required this._repository,
+    required this._tracking,
+  }) : super(const {{pascal}}State());
+
+  final {{pascal}}Repository _repository;
+  final ScreenScopedTracking _tracking;
+
+  Future<void> getPageContent() async {
+    emit(state.setLoading());
+
+    final result = await _repository.getContent();
+
+    if (isClosed) return;
+
+    switch (result) {
+      case Success(:final value):
+        emit(state.setSuccess(value));
+        _tracking.analytics.track(event: AnalyticsEvent.screenView);
+      case Error(:final error):
+        _tracking.observability.error(
+          message: '{{snake}} content failed to load',
+          error: error,
+        );
+        emit(state.setError(error));
+    }
+  }
+}

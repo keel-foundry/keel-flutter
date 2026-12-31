@@ -1,0 +1,15 @@
+/// The closed list of business areas that own a screen. Every event carries
+/// the area of the screen that sent it.
+///
+/// Add your own areas here, one per line, before generating a feature that
+/// belongs to them (`keel feature orders --business-context sales`). The value
+/// in quotes is what the vendor receives: lowercase, digits and underscores.
+enum BusinessContext {
+  general('general'),
+  // sales('sales'),
+  ;
+
+  const BusinessContext(this.value);
+
+  final String value;
+}

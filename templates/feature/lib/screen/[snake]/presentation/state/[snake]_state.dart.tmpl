@@ -1,0 +1,25 @@
+import 'package:common/common.dart';
+
+import '../../domain/model/{{snake}}_model.dart';
+
+part '{{snake}}_state.freezed.dart';
+
+@freezed
+abstract class {{pascal}}State with _${{pascal}}State {
+  const {{pascal}}State._();
+
+  const factory {{pascal}}State({
+    @Default(true) bool loading,
+    {{pascal}}Model? model,
+    Exception? error,
+  }) = _{{pascal}}State;
+
+  {{pascal}}State setLoading() =>
+      copyWith(loading: true, model: null, error: null);
+
+  {{pascal}}State setSuccess({{pascal}}Model model) =>
+      copyWith(loading: false, model: model, error: null);
+
+  {{pascal}}State setError(Exception error) =>
+      copyWith(loading: false, model: null, error: error);
+}

@@ -1,0 +1,8 @@
+import 'package:go_router/go_router.dart';
+
+/// Contract that every feature implements to register its routes.
+///
+/// The host passes all implementations to `NavigationGraph.build` at startup.
+abstract interface class FeatureNavigation {
+  List<RouteBase> get routes;
+}

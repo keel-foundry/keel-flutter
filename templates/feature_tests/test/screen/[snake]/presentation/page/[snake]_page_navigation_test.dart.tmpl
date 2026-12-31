@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:navigation/navigation.dart';
+
+/// Builds the app with a real GoRouter for navigation tests.
+Widget _buildNavigationTestApp({
+  required String initialLocation,
+  required List<RouteBase> routes,
+}) {
+  final router = GoRouter(initialLocation: initialLocation, routes: routes);
+  return MaterialApp.router(routerConfig: router);
+}
+
+void main() {
+  group('{{pascal}}Page navigation', () {
+    // TODO: use a real GoRouter with the feature route and stub destinations
+    // (Text('...')), tap the action, pumpAndSettle() and assert that the
+    // destination, path parameters and typed args arrive. Do not use the real
+    // page with full DI as a destination: use stub pages.
+    testWidgets(
+      'GIVEN the user is on the {{snake}} page '
+      'WHEN an action navigates away '
+      'THEN it reaches the expected destination',
+      (tester) async {
+        // Arrange
+        final app = _buildNavigationTestApp(
+          initialLocation: '/{{snake}}',
+          routes: [
+            GoRoute(
+              path: '/{{snake}}',
+              builder: (context, state) => Scaffold(
+                body: FilledButton(
+                  onPressed: () => context.push('/destination'),
+                  child: const Text('Go'),
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/destination',
+              builder: (context, state) =>
+                  const Scaffold(body: Text('Destination Page')),
+            ),
+          ],
+        );
+        await tester.pumpWidget(app);
+
+        // Act
+        await tester.tap(find.text('Go'));
+        await tester.pumpAndSettle();
+
+        // Assert
+        expect(find.text('Destination Page'), findsOneWidget);
+      },
+    );
+  });
+}

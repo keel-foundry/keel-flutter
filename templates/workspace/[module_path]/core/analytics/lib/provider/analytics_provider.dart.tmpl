@@ -1,0 +1,14 @@
+/// The contract between the app and an analytics vendor.
+///
+/// Features never see it: they use the scoped trackers. To use a vendor,
+/// implement this interface in the app (for example `FirebaseAnalyticsProvider`
+/// or `MixpanelAnalyticsProvider`) and register it in the app module. Nothing
+/// else changes.
+abstract interface class AnalyticsProvider {
+  /// Sends one event. Implementations must not throw: tracking never breaks a
+  /// screen.
+  void logEvent({
+    required String name,
+    required Map<String, Object> parameters,
+  });
+}

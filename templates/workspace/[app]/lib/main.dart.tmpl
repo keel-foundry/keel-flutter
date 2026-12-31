@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:navigation/navigation.dart';
+
+import 'app_navigation.dart';
+import 'core_app_module.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  CoreAppModule().install();
+
+  final router = NavigationGraph.build(
+    navigations: [
+      AppNavigation(),
+      // keel:navigations
+    ],
+  );
+
+  runApp(App(router: router));
+}
+
+class App extends StatelessWidget {
+  const App({super.key, required this.router});
+
+  final GoRouter router;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: '{{app_title}}',
+      routerConfig: router,
+    );
+  }
+}

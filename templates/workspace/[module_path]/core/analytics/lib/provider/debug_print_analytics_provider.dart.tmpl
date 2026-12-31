@@ -1,0 +1,16 @@
+import 'package:analytics/provider/analytics_provider.dart';
+import 'package:flutter/foundation.dart';
+
+/// Prints every event to the debug console. Use it in debug builds to see what
+/// a screen sends without a vendor.
+class DebugPrintAnalyticsProvider implements AnalyticsProvider {
+  const DebugPrintAnalyticsProvider();
+
+  @override
+  void logEvent({
+    required String name,
+    required Map<String, Object> parameters,
+  }) {
+    debugPrint('[analytics] $name $parameters');
+  }
+}

@@ -1,0 +1,30 @@
+import 'package:common/di/get_it_instance.dart';
+import 'package:get_it/get_it.dart';
+
+/// Dependency registrations of one screen, living in its own GetIt scope.
+///
+/// The scope is pushed when the screen appears and dropped when it goes away,
+/// so a screen's objects never outlive it.
+abstract class FeatureModule {
+  /// The scope name. Unique per screen.
+  String get scopeName;
+
+  /// Registers the screen's dependencies. Create services and data sources
+  /// inside the factory of the view model so they only exist once it is
+  /// resolved.
+  void register(GetIt getIt);
+
+  bool _scopePushed = false;
+
+  void pushScope() {
+    if (_scopePushed) return;
+    getIt.pushNewScope(scopeName: scopeName, init: register);
+    _scopePushed = true;
+  }
+
+  Future<void> dropScope() async {
+    if (!_scopePushed) return;
+    await getIt.dropScope(scopeName);
+    _scopePushed = false;
+  }
+}

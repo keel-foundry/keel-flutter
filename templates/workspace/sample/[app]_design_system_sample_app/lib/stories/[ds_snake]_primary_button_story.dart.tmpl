@@ -1,0 +1,32 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+
+import 'story.dart';
+
+final {{ds_camel}}PrimaryButtonStory = Story(
+  name: '{{ds}}PrimaryButton',
+  layer: StoryLayer.atom,
+  description: 'The main call-to-action button.',
+  variants: [
+    StoryVariant(
+      name: 'Enabled',
+      description: 'onPressed is non-null: the button reacts to taps.',
+      builder: (context) => {{ds}}PrimaryButton(
+        label: 'Continue',
+        onPressed: () {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Pressed')));
+        },
+      ),
+    ),
+    const StoryVariant(
+      name: 'Disabled',
+      description: 'onPressed is null: it renders with the disabled color.',
+      builder: _disabledBuilder,
+    ),
+  ],
+);
+
+Widget _disabledBuilder(BuildContext context) =>
+    const {{ds}}PrimaryButton(label: 'Continue');

@@ -1,0 +1,16 @@
+import 'package:design_system/design_system.dart';
+
+import 'story.dart';
+
+final {{story_var}} = Story(
+  name: '{{ds}}{{pascal}}',
+  layer: StoryLayer.{{story_layer}},
+  description: '{{description}}',
+  variants: [
+    StoryVariant(
+      name: 'Default',
+      description: 'Tappable component with a title.',
+      builder: (context) => {{ds}}{{pascal}}(title: 'Title', onTap: () {}),
+    ),
+  ],
+);

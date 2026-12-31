@@ -1,0 +1,50 @@
+import 'package:flutter/widgets.dart';
+
+import '{{ds_snake}}_colors.dart';
+
+/// Typography tokens. Colors default to the light-surface tokens; override per
+/// call site when a component paints on a dark background.
+abstract final class {{ds}}Typography {
+  /// Large hero title.
+  static const TextStyle heroTitle = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    color: {{ds}}Colors.textPrimary,
+  );
+
+  /// Section heading.
+  static const TextStyle title = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    color: {{ds}}Colors.textPrimary,
+  );
+
+  /// Default body text.
+  static const TextStyle body = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    color: {{ds}}Colors.textPrimary,
+  );
+
+  /// Field label.
+  static const TextStyle label = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    color: {{ds}}Colors.textSecondary,
+  );
+
+  /// Text inside the primary button.
+  static const TextStyle button = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    color: {{ds}}Colors.onPrimary,
+  );
+
+  /// Small caption.
+  static const TextStyle caption = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    color: {{ds}}Colors.textSecondary,
+  );
+}

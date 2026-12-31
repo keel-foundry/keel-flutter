@@ -1,0 +1,13 @@
+import 'package:navigation/navigation.dart';
+
+import '../../screen/{{snake}}/presentation/page/{{snake}}_page.dart';
+
+class {{pascal}}Navigation implements FeatureNavigation {
+  @override
+  List<RouteBase> get routes => [
+    GoRoute(
+      path: {{pascal}}Routes.{{camel}}.path,
+      builder: (context, state) => const {{pascal}}Page(),
+    ),
+  ];
+}

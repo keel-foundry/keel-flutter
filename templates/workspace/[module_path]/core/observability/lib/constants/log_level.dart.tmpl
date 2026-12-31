@@ -1,0 +1,9 @@
+/// How serious a log is.
+///
+/// - [error]: the screen could not do what it was meant to (the main request
+///   failed).
+/// - [warn]: something failed but the screen carried on (a refused action, an
+///   image that did not load).
+/// - [info]: something expected that is worth recording.
+/// - [debug]: development diagnostics.
+enum LogLevel { debug, info, warn, error }

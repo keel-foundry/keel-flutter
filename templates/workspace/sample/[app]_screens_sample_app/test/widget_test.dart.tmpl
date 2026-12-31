@@ -1,0 +1,18 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:{{app}}_screens_sample_app/main.dart';
+
+void main() {
+  group('ScreensSampleApp', () {
+    group('GIVEN the placeholder app', () {
+      group('WHEN it is rendered', () {
+        testWidgets('THEN it shows the placeholder text', (tester) async {
+          // Arrange
+          await tester.pumpWidget(const ScreensSampleApp());
+
+          // Assert
+          expect(find.text('Screens sample: coming soon'), findsOneWidget);
+        });
+      });
+    });
+  });
+}

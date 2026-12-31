@@ -1,0 +1,27 @@
+import 'package:feature_flags/domain/feature_flag.dart';
+import 'package:feature_flags/provider/flags_provider.dart';
+
+/// How features read flags. It resolves the value from the [FlagsProvider] and
+/// falls back to the flag's default, so a feature never handles a missing or
+/// mistyped value.
+///
+/// ```dart
+/// if (flags.isEnabled(AppFlags.exampleFeature)) { ... }
+/// ```
+class FeatureFlags {
+  const FeatureFlags({required this._provider});
+
+  final FlagsProvider _provider;
+
+  bool isEnabled(FeatureFlag<bool> flag) =>
+      _provider.boolValue(flag.key) ?? flag.defaultValue;
+
+  String stringOf(FeatureFlag<String> flag) =>
+      _provider.stringValue(flag.key) ?? flag.defaultValue;
+
+  int intOf(FeatureFlag<int> flag) =>
+      _provider.intValue(flag.key) ?? flag.defaultValue;
+
+  /// Fetches the latest values from the vendor.
+  Future<void> refresh() => _provider.refresh();
+}

@@ -1,0 +1,26 @@
+import 'package:{{snake}}/core/navigation/{{snake}}_navigation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:navigation/navigation.dart';
+
+void main() {
+  group('{{pascal}}Navigation', () {
+    late {{pascal}}Navigation navigation;
+
+    setUp(() {
+      navigation = {{pascal}}Navigation();
+    });
+
+    group('routes', () {
+      test('THEN it registers the expected routes', () {
+        // Act
+        final paths = navigation.routes
+            .whereType<GoRoute>()
+            .map((route) => route.path)
+            .toList();
+
+        // Assert
+        expect(paths, ['/{{snake}}']);
+      });
+    });
+  });
+}

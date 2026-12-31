@@ -1,0 +1,25 @@
+import 'package:feature_flags/provider/flags_provider.dart';
+
+/// Serves flags from a map. Use it in tests and to force a flag locally.
+class InMemoryFlagsProvider implements FlagsProvider {
+  InMemoryFlagsProvider([Map<String, Object> values = const {}])
+    : _values = {...values};
+
+  final Map<String, Object> _values;
+
+  /// Sets or replaces the value of [key].
+  void set(String key, Object value) => _values[key] = value;
+
+  @override
+  bool? boolValue(String key) => _values[key] is bool ? _values[key] as bool : null;
+
+  @override
+  String? stringValue(String key) =>
+      _values[key] is String ? _values[key] as String : null;
+
+  @override
+  int? intValue(String key) => _values[key] is int ? _values[key] as int : null;
+
+  @override
+  Future<void> refresh() async {}
+}

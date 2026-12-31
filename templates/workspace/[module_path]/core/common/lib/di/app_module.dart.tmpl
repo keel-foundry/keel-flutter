@@ -1,0 +1,17 @@
+import 'package:common/di/get_it_instance.dart';
+import 'package:get_it/get_it.dart';
+
+/// A group of app-wide registrations (network client, session cache, ...).
+///
+/// The host calls [install] once at startup. Installing twice is a no-op.
+abstract class AppModule {
+  void register(GetIt getIt);
+
+  bool _installed = false;
+
+  void install() {
+    if (_installed) return;
+    register(getIt);
+    _installed = true;
+  }
+}

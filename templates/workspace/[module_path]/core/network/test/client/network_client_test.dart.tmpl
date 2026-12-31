@@ -1,0 +1,23 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:network/network.dart';
+
+void main() {
+  group('NetworkClient', () {
+    group('GIVEN a base URL and a custom header', () {
+      group('WHEN the client is created', () {
+        test('THEN it applies them and keeps the default Accept header', () {
+          // Act
+          final dio = NetworkClient.create(
+            baseUrl: 'https://api.example.com',
+            headers: {'X-App': 'demo'},
+          );
+
+          // Assert
+          expect(dio.options.baseUrl, 'https://api.example.com');
+          expect(dio.options.headers['X-App'], 'demo');
+          expect(dio.options.headers['Accept'], 'application/json');
+        });
+      });
+    });
+  });
+}

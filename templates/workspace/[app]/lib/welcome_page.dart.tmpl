@@ -1,0 +1,31 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+
+/// Placeholder home. Replace it with your first feature's route.
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all({{ds}}Spacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('{{app_title}}', style: {{ds}}Typography.title),
+              const SizedBox(height: {{ds}}Spacing.xs),
+              const Text(
+                'Workspace ready. Create your first feature with '
+                '`keel feature <name>`.',
+                textAlign: TextAlign.center,
+                style: {{ds}}Typography.body,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

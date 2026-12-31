@@ -1,0 +1,7 @@
+import 'package:common/common.dart';
+
+import '../response/{{snake}}_response.dart';
+
+abstract interface class {{pascal}}RemoteDataSource {
+  Future<Result<{{pascal}}Response>> getContent();
+}

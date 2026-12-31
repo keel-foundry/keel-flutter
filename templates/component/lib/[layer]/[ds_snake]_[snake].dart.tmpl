@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+
+import '../tokens/{{ds_snake}}_colors.dart';
+import '../tokens/{{ds_snake}}_radius.dart';
+import '../tokens/{{ds_snake}}_spacing.dart';
+import '../tokens/{{ds_snake}}_typography.dart';
+
+/// {{description}}
+class {{ds}}{{pascal}} extends StatelessWidget {
+  const {{ds}}{{pascal}}({super.key, required this.title, this.onTap});
+
+  final String title;
+
+  /// Tap handler. When null the component is not tappable.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: {{ds}}Colors.surface,
+      borderRadius: BorderRadius.circular({{ds}}Radius.md),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular({{ds}}Radius.md),
+        child: Padding(
+          padding: const EdgeInsets.all({{ds}}Spacing.md),
+          child: Text(title, style: {{ds}}Typography.title),
+        ),
+      ),
+    );
+  }
+}

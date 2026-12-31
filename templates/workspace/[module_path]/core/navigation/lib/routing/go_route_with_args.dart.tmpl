@@ -1,0 +1,35 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:navigation/routing/app_route.dart';
+
+/// A [GoRoute] that hands the builder its `extra` already typed as [T].
+class GoRouteWithArgs<T extends Object> extends GoRoute {
+  /// Requires an [AppRouteWithArgs] of the same [T]. Throws at runtime when
+  /// `extra` is not a [T]; the typed navigation methods prevent that.
+  GoRouteWithArgs({
+    required AppRouteWithArgs<T> route,
+    required Widget Function(BuildContext context, GoRouterState state, T args)
+    builder,
+    super.routes,
+    super.parentNavigatorKey,
+  }) : super(
+         path: route.path,
+         builder: (context, state) => builder(context, state, state.extra as T),
+       );
+
+  /// Accepts any [AppRoute] and passes `null` when `extra` is absent or of
+  /// another type.
+  GoRouteWithArgs.optional({
+    required AppRoute route,
+    required Widget Function(BuildContext context, GoRouterState state, T? args)
+    builder,
+    super.routes,
+    super.parentNavigatorKey,
+  }) : super(
+         path: route.path,
+         builder: (context, state) {
+           final extra = state.extra;
+           return builder(context, state, extra is T ? extra : null);
+         },
+       );
+}

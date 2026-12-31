@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+
+import '../stories/stories.dart';
+import '../stories/story.dart';
+import 'story_detail_page.dart';
+
+/// Landing screen: lists every registered component, with a search box that
+/// filters by name, description or layer. Tapping an item opens its variants.
+class CatalogPage extends StatefulWidget {
+  const CatalogPage({super.key});
+
+  @override
+  State<CatalogPage> createState() => _CatalogPageState();
+}
+
+class _CatalogPageState extends State<CatalogPage> {
+  String _query = '';
+
+  List<Story> get _filtered {
+    final query = _query.trim().toLowerCase();
+    if (query.isEmpty) return allStories;
+    return allStories.where((story) {
+      final haystack = [
+        story.name,
+        story.description ?? '',
+        story.layer.label,
+      ].join(' ').toLowerCase();
+      return haystack.contains(query);
+    }).toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stories = _filtered;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Design System')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              onChanged: (value) => setState(() => _query = value),
+              decoration: const InputDecoration(
+                hintText: 'Search components',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ),
+          Expanded(
+            child: stories.isEmpty
+                ? const Center(child: Text('No components found'))
+                : ListView.separated(
+                    itemCount: stories.length,
+                    separatorBuilder: (_, _) => const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final story = stories[index];
+                      return ListTile(
+                        title: Text(story.name),
+                        subtitle: story.description != null
+                            ? Text(story.description!)
+                            : null,
+                        leading: _LayerBadge(layer: story.layer),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => StoryDetailPage(story: story),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small pill with the component's Atomic Design layer.
+class _LayerBadge extends StatelessWidget {
+  const _LayerBadge({required this.layer});
+
+  final StoryLayer layer;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        layer.label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onSecondaryContainer,
+        ),
+      ),
+    );
+  }
+}

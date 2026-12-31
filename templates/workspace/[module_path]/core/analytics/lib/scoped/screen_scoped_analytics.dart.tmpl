@@ -1,0 +1,62 @@
+import 'package:analytics/analytics.dart';
+import 'package:get_it/get_it.dart';
+
+/// The analytics of one screen. It adds the screen name and the business
+/// context to every event, so the screen never repeats them.
+///
+/// Build it in the screen's DI module:
+///
+/// ```dart
+/// ScreenScopedAnalytics.fromScope(
+///   getIt: getIt,
+///   screenName: scopeName,
+///   businessContext: BusinessContext.general,
+/// )
+/// ```
+class ScreenScopedAnalytics {
+  ScreenScopedAnalytics({
+    required this._provider,
+    required this.screenName,
+    required this.businessContext,
+    this.contextParameters = const {},
+  });
+
+  /// Resolves the [AnalyticsProvider] registered by the app.
+  factory ScreenScopedAnalytics.fromScope({
+    required GetIt getIt,
+    required String screenName,
+    required BusinessContext businessContext,
+  }) => ScreenScopedAnalytics(
+    provider: getIt<AnalyticsProvider>(),
+    screenName: screenName,
+    businessContext: businessContext,
+  );
+
+  final AnalyticsProvider _provider;
+  final String screenName;
+  final BusinessContext businessContext;
+
+  /// Extra context added to every event (the component name, for a component).
+  final Map<String, Object> contextParameters;
+
+  /// Sends [event] with the screen context. A null event sends nothing, which
+  /// covers a model that has not loaded yet. Parameters passed here win over
+  /// the event's, but never over the screen context.
+  void track({AnalyticsEvent? event, Map<String, Object> parameters = const {}}) {
+    if (event == null) return;
+    try {
+      _provider.logEvent(
+        name: event.name,
+        parameters: {
+          ...event.parameters,
+          ...parameters,
+          ...contextParameters,
+          AnalyticsParameter.screenName: screenName,
+          AnalyticsParameter.businessContext: businessContext.value,
+        },
+      );
+    } catch (_) {
+      // Tracking must never break the screen.
+    }
+  }
+}

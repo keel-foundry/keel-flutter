@@ -1,0 +1,17 @@
+import 'package:observability/constants/log_level.dart';
+
+/// The contract between the app and a logging or error-reporting vendor.
+///
+/// Features never see it: they use the scoped loggers. To use a vendor,
+/// implement this interface in the app (for example `DatadogObservabilityProvider`
+/// or `SentryObservabilityProvider`) and register it in the app module.
+abstract interface class ObservabilityProvider {
+  /// Records one log. Implementations must not throw.
+  void log({
+    required LogLevel level,
+    required String message,
+    required Map<String, Object> attributes,
+    Object? error,
+    StackTrace? stackTrace,
+  });
+}

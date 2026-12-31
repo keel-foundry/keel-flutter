@@ -1,0 +1,103 @@
+import 'package:analytics/analytics.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:common/common.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:observability/observability.dart';
+import 'package:{{snake}}/screen/{{snake}}/domain/model/{{snake}}_model.dart';
+import 'package:{{snake}}/screen/{{snake}}/domain/repository/{{snake}}_repository.dart';
+import 'package:{{snake}}/screen/{{snake}}/presentation/state/{{snake}}_state.dart';
+import 'package:{{snake}}/screen/{{snake}}/presentation/viewmodel/{{snake}}_view_model.dart';
+import 'package:tracking/tracking.dart';
+
+class {{pascal}}RepositoryMock extends Mock implements {{pascal}}Repository {}
+
+class ScreenScopedAnalyticsMock extends Mock implements ScreenScopedAnalytics {}
+
+class ScreenScopedObservabilityMock extends Mock
+    implements ScreenScopedObservability {}
+
+void main() {
+  late {{pascal}}RepositoryMock repositoryMock;
+  late ScreenScopedAnalyticsMock analyticsMock;
+  late ScreenScopedObservabilityMock observabilityMock;
+
+  const model = {{pascal}}Model(title: 'title');
+
+  setUpAll(() {
+    registerFallbackValue(AnalyticsEvent.screenView);
+  });
+
+  setUp(() {
+    repositoryMock = {{pascal}}RepositoryMock();
+    analyticsMock = ScreenScopedAnalyticsMock();
+    observabilityMock = ScreenScopedObservabilityMock();
+  });
+
+  {{pascal}}ViewModel buildViewModel() => {{pascal}}ViewModel(
+    repository: repositoryMock,
+    tracking: ScreenScopedTracking(
+      analytics: analyticsMock,
+      observability: observabilityMock,
+    ),
+  );
+
+  group('{{pascal}}ViewModel', () {
+    group('GIVEN the content request succeeds', () {
+      group('WHEN the page content is loaded', () {
+        blocTest<{{pascal}}ViewModel, {{pascal}}State>(
+          'THEN it emits the content and tracks the screen view',
+          setUp: () {
+            when(
+              () => repositoryMock.getContent(),
+            ).thenAnswer((_) async => const Result.success(model));
+          },
+          build: buildViewModel,
+          act: (viewModel) => viewModel.getPageContent(),
+          expect: () => [
+            const {{pascal}}State(),
+            const {{pascal}}State(loading: false, model: model),
+          ],
+          verify: (_) {
+            verify(
+              () => analyticsMock.track(event: AnalyticsEvent.screenView),
+            ).called(1);
+            verifyZeroInteractions(observabilityMock);
+          },
+        );
+      });
+    });
+
+    group('GIVEN the content request fails', () {
+      group('WHEN the page content is loaded', () {
+        final error = Exception('request failed');
+
+        blocTest<{{pascal}}ViewModel, {{pascal}}State>(
+          'THEN it emits the error, logs it and tracks nothing',
+          setUp: () {
+            when(
+              () => repositoryMock.getContent(),
+            ).thenAnswer((_) async => Result.error(error));
+          },
+          build: buildViewModel,
+          act: (viewModel) => viewModel.getPageContent(),
+          expect: () => [
+            const {{pascal}}State(),
+            {{pascal}}State(loading: false, error: error),
+          ],
+          verify: (_) {
+            verify(
+              () => observabilityMock.error(
+                message: any(named: 'message'),
+                error: error,
+              ),
+            ).called(1);
+            verifyNever(
+              () => analyticsMock.track(event: any(named: 'event')),
+            );
+          },
+        );
+      });
+    });
+  });
+}

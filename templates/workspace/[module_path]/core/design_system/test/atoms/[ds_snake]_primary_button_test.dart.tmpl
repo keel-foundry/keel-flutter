@@ -1,0 +1,48 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('{{ds}}PrimaryButton', () {
+    group('GIVEN a label and a tap handler', () {
+      group('WHEN the user taps the button', () {
+        testWidgets('THEN it calls the handler', (tester) async {
+          // Arrange
+          var taps = 0;
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: {{ds}}PrimaryButton(label: 'Continue', onPressed: () => taps++),
+              ),
+            ),
+          );
+
+          // Act
+          await tester.tap(find.text('Continue'));
+
+          // Assert
+          expect(taps, 1);
+        });
+      });
+    });
+
+    group('GIVEN no tap handler', () {
+      group('WHEN it is rendered', () {
+        testWidgets('THEN the button is disabled', (tester) async {
+          // Arrange
+          await tester.pumpWidget(
+            const MaterialApp(
+              home: Scaffold(body: {{ds}}PrimaryButton(label: 'Continue')),
+            ),
+          );
+
+          // Act
+          final button = tester.widget<FilledButton>(find.byType(FilledButton));
+
+          // Assert
+          expect(button.onPressed, isNull);
+        });
+      });
+    });
+  });
+}

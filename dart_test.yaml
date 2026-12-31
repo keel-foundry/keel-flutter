@@ -1,0 +1,2 @@
+# The commands read the current directory, which all test files share.
+concurrency: 1

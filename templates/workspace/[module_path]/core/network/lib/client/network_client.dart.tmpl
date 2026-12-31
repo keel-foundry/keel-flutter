@@ -1,0 +1,27 @@
+import 'package:dio/dio.dart';
+
+/// Builds the app's [Dio] instance.
+///
+/// Connection settings (base URL, timeouts, headers, interceptors) live here
+/// and are registered once through an `AppModule`; services only declare the
+/// HTTP contract of their endpoints.
+abstract final class NetworkClient {
+  static Dio create({
+    required String baseUrl,
+    Map<String, Object?> headers = const {},
+    List<Interceptor> interceptors = const [],
+    Duration connectTimeout = const Duration(seconds: 15),
+    Duration receiveTimeout = const Duration(seconds: 30),
+  }) {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: baseUrl,
+        headers: {'Accept': 'application/json', ...headers},
+        connectTimeout: connectTimeout,
+        receiveTimeout: receiveTimeout,
+      ),
+    );
+    dio.interceptors.addAll(interceptors);
+    return dio;
+  }
+}

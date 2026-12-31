@@ -1,0 +1,103 @@
+import 'package:common/common.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:{{snake}}/screen/{{snake}}/data/datasource/{{snake}}_local_data_source.dart';
+import 'package:{{snake}}/screen/{{snake}}/data/datasource/{{snake}}_remote_data_source.dart';
+import 'package:{{snake}}/screen/{{snake}}/data/repository/{{snake}}_repository_impl.dart';
+import 'package:{{snake}}/screen/{{snake}}/data/response/{{snake}}_response.dart';
+import 'package:{{snake}}/screen/{{snake}}/domain/model/{{snake}}_model.dart';
+
+class {{pascal}}LocalDataSourceMock extends Mock
+    implements {{pascal}}LocalDataSource {}
+
+class {{pascal}}RemoteDataSourceMock extends Mock
+    implements {{pascal}}RemoteDataSource {}
+
+void main() {
+  late {{pascal}}RepositoryImpl repository;
+  late {{pascal}}LocalDataSourceMock localDataSourceMock;
+  late {{pascal}}RemoteDataSourceMock remoteDataSourceMock;
+  late SessionToken session;
+
+  const model = {{pascal}}Model(title: 'title');
+
+  setUpAll(() {
+    registerFallbackValue(model);
+    registerFallbackValue(SessionToken());
+  });
+
+  setUp(() {
+    localDataSourceMock = {{pascal}}LocalDataSourceMock();
+    remoteDataSourceMock = {{pascal}}RemoteDataSourceMock();
+    session = SessionToken();
+    when(() => localDataSourceMock.session).thenAnswer((_) => session);
+    repository = {{pascal}}RepositoryImpl(
+      localDataSource: localDataSourceMock,
+      remoteDataSource: remoteDataSourceMock,
+    );
+  });
+
+  group('{{pascal}}RepositoryImpl', () {
+    group('getContent', () {
+      group('GIVEN the local source has the content', () {
+        group('WHEN it is requested', () {
+          test('THEN it serves it without calling the remote', () async {
+            // Arrange
+            when(() => localDataSourceMock.read()).thenReturn(model);
+
+            // Act
+            final result = await repository.getContent();
+
+            // Assert
+            expect(result.valueOrNull, model);
+            verifyNever(() => remoteDataSourceMock.getContent());
+          });
+        });
+      });
+
+      group('GIVEN the local source has no content', () {
+        group('WHEN the remote answers', () {
+          test('THEN it returns and stores the content', () async {
+            // Arrange
+            when(() => localDataSourceMock.read()).thenReturn(null);
+            when(() => remoteDataSourceMock.getContent()).thenAnswer(
+              (_) async => const Result.success({{pascal}}Response(title: 'title')),
+            );
+
+            // Act
+            final result = await repository.getContent();
+
+            // Assert
+            expect(result.valueOrNull, model);
+            verify(
+              () => localDataSourceMock.write(model, session: session),
+            ).called(1);
+          });
+        });
+
+        group('WHEN the remote fails', () {
+          test('THEN it surfaces the error and stores nothing', () async {
+            // Arrange
+            final error = Exception('request failed');
+            when(() => localDataSourceMock.read()).thenReturn(null);
+            when(
+              () => remoteDataSourceMock.getContent(),
+            ).thenAnswer((_) async => Result.error(error));
+
+            // Act
+            final result = await repository.getContent();
+
+            // Assert
+            expect(result.errorOrNull, same(error));
+            verifyNever(
+              () => localDataSourceMock.write(
+                any(),
+                session: any(named: 'session'),
+              ),
+            );
+          });
+        });
+      });
+    });
+  });
+}

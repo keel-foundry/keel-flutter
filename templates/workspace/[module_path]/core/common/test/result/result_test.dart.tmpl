@@ -1,0 +1,78 @@
+import 'package:common/common.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('Result', () {
+    group('GIVEN a success', () {
+      group('WHEN its value is read', () {
+        test('THEN valueOrNull returns the value and errorOrNull is null', () {
+          // Arrange
+          const result = Result.success(42);
+
+          // Act & Assert
+          expect(result.valueOrNull, 42);
+          expect(result.errorOrNull, isNull);
+          expect(result.isSuccess, isTrue);
+        });
+      });
+    });
+
+    group('GIVEN an error', () {
+      group('WHEN its error is read', () {
+        test('THEN errorOrNull returns the error and valueOrNull is null', () {
+          // Arrange
+          final error = Exception('failed');
+          final result = Result<int>.error(error);
+
+          // Act & Assert
+          expect(result.errorOrNull, same(error));
+          expect(result.valueOrNull, isNull);
+          expect(result.isError, isTrue);
+        });
+      });
+    });
+  });
+
+  group('runCatching', () {
+    group('GIVEN an action that throws an Exception', () {
+      group('WHEN it runs', () {
+        test('THEN it returns an error result', () async {
+          // Act
+          final result = await runCatching<int>(() async {
+            throw Exception('boom');
+          });
+
+          // Assert
+          expect(result.isError, isTrue);
+        });
+      });
+    });
+
+    group('GIVEN an action that throws a TypeError', () {
+      group('WHEN it runs', () {
+        test('THEN it returns an error result instead of rethrowing', () async {
+          // Act
+          final result = await runCatching<int>(() async {
+            final dynamic value = 'text';
+            return value as int;
+          });
+
+          // Assert
+          expect(result.isError, isTrue);
+        });
+      });
+    });
+
+    group('GIVEN an action that returns a value', () {
+      group('WHEN it runs', () {
+        test('THEN it returns a success result', () async {
+          // Act
+          final result = await runCatching(() async => 7);
+
+          // Assert
+          expect(result.valueOrNull, 7);
+        });
+      });
+    });
+  });
+}

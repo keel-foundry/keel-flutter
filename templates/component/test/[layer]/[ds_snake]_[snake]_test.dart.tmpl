@@ -1,0 +1,31 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('{{ds}}{{pascal}}', () {
+    group('GIVEN a title and a tap handler', () {
+      group('WHEN the user taps the component', () {
+        testWidgets('THEN it shows the title and calls the handler', (
+          tester,
+        ) async {
+          // Arrange
+          var taps = 0;
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: {{ds}}{{pascal}}(title: 'Title', onTap: () => taps++),
+              ),
+            ),
+          );
+
+          // Act
+          await tester.tap(find.text('Title'));
+
+          // Assert
+          expect(taps, 1);
+        });
+      });
+    });
+  });
+}

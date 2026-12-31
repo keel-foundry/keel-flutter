@@ -1,0 +1,41 @@
+import 'package:analytics/analytics.dart';
+import 'package:get_it/get_it.dart';
+import 'package:observability/observability.dart';
+import 'package:tracking/scoped/screen_scoped_tracking.dart';
+
+/// The tracking of a component embedded in other screens. Bind it to the host
+/// screen when the component loads:
+///
+/// ```dart
+/// _tracking = _componentTracking.bindToScreen(screenName);
+/// ```
+class ComponentScopedTracking {
+  const ComponentScopedTracking({
+    required this.analytics,
+    required this.observability,
+  });
+
+  factory ComponentScopedTracking.fromScope({
+    required GetIt getIt,
+    required BusinessContext businessContext,
+    required String componentName,
+  }) => ComponentScopedTracking(
+    analytics: ComponentScopedAnalytics.fromScope(
+      getIt: getIt,
+      businessContext: businessContext,
+      componentName: componentName,
+    ),
+    observability: ComponentScopedObservability.fromScope(
+      getIt: getIt,
+      componentName: componentName,
+    ),
+  );
+
+  final ComponentScopedAnalytics analytics;
+  final ComponentScopedObservability observability;
+
+  ScreenScopedTracking bindToScreen(String screenName) => ScreenScopedTracking(
+    analytics: analytics.bindToScreen(screenName),
+    observability: observability.bindToScreen(screenName),
+  );
+}

@@ -1,0 +1,35 @@
+import 'package:analytics/analytics.dart';
+import 'package:get_it/get_it.dart';
+
+/// The analytics of a component embedded in other screens. It has its own
+/// business context and component name, and takes the screen name from the host
+/// screen through [bindToScreen].
+class ComponentScopedAnalytics {
+  ComponentScopedAnalytics({
+    required this._provider,
+    required this.businessContext,
+    required this.componentName,
+  });
+
+  factory ComponentScopedAnalytics.fromScope({
+    required GetIt getIt,
+    required BusinessContext businessContext,
+    required String componentName,
+  }) => ComponentScopedAnalytics(
+    provider: getIt<AnalyticsProvider>(),
+    businessContext: businessContext,
+    componentName: componentName,
+  );
+
+  final AnalyticsProvider _provider;
+  final BusinessContext businessContext;
+  final String componentName;
+
+  /// The analytics of this component while it is shown on [screenName].
+  ScreenScopedAnalytics bindToScreen(String screenName) => ScreenScopedAnalytics(
+    provider: _provider,
+    screenName: screenName,
+    businessContext: businessContext,
+    contextParameters: {AnalyticsParameter.componentName: componentName},
+  );
+}

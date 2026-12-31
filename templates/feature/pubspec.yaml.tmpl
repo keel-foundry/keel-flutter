@@ -1,0 +1,40 @@
+name: {{snake}}
+description: The {{snake}} feature.
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Internal Dependencies
+  analytics:
+  common:
+  navigation:
+  network:
+  tracking:
+
+  # External Dependencies
+  json_annotation:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Codegen
+  build_runner:
+  freezed:
+  json_serializable:
+  retrofit_generator:
+{{#if with_tests}}
+
+  # Testing
+  bloc_test:
+  mocktail:
+  observability:
+{{/if}}

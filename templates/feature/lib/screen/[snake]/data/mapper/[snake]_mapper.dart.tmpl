@@ -1,0 +1,6 @@
+import '../../domain/model/{{snake}}_model.dart';
+import '../response/{{snake}}_response.dart';
+
+extension {{pascal}}ResponseMapper on {{pascal}}Response {
+  {{pascal}}Model toDomain() => {{pascal}}Model(title: title ?? '');
+}

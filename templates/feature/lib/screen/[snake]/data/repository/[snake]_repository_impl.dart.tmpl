@@ -1,0 +1,53 @@
+import 'package:common/common.dart';
+
+import '../../domain/model/{{snake}}_model.dart';
+import '../../domain/repository/{{snake}}_repository.dart';
+{{#if local_source}}
+import '../datasource/{{snake}}_local_data_source.dart';
+import '../datasource/{{snake}}_remote_data_source.dart';
+import '../mapper/{{snake}}_mapper.dart';
+
+class {{pascal}}RepositoryImpl implements {{pascal}}Repository {
+  {{pascal}}RepositoryImpl({
+    required this._localDataSource,
+    required this._remoteDataSource,
+  });
+
+  final {{pascal}}LocalDataSource _localDataSource;
+  final {{pascal}}RemoteDataSource _remoteDataSource;
+
+  /// Serves the stored content and only calls the remote source when there is
+  /// none. Only a success is stored, so a failure is retried next time.
+  @override
+  Future<Result<{{pascal}}Model>> getContent() async {
+    final cached = _localDataSource.read();
+    if (cached != null) return Result.success(cached);
+
+    // Read before the call: a sign-out during it must discard this write.
+    final session = _localDataSource.session;
+    final result = await _remoteDataSource.getContent();
+    switch (result) {
+      case Success(:final value):
+        final model = value.toDomain();
+        _localDataSource.write(model, session: session);
+        return Result.success(model);
+      case Error(:final error):
+        return Result.error(error);
+    }
+  }
+}
+{{else}}
+import '../mapper/{{snake}}_mapper.dart';
+import '../service/{{snake}}_service.dart';
+
+class {{pascal}}RepositoryImpl implements {{pascal}}Repository {
+  {{pascal}}RepositoryImpl({required this._service});
+
+  final {{pascal}}Service _service;
+
+  @override
+  Future<Result<{{pascal}}Model>> getContent() {
+    return runCatching(() async => (await _service.getContent()).toDomain());
+  }
+}
+{{/if}}

@@ -1,0 +1,74 @@
+name: {{app}}_workspace
+description: Pub workspace of {{app}}.
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# Every package of the workspace. `keel feature`, `keel core` and
+# `keel init` keep this list in alphabetical order.
+workspace:
+  - {{app}}
+  - {{module_path}}/core/analytics
+  - {{module_path}}/core/common
+  - {{module_path}}/core/design_system
+  - {{module_path}}/core/feature_flags
+  - {{module_path}}/core/navigation
+  - {{module_path}}/core/network
+  - {{module_path}}/core/observability
+  - {{module_path}}/core/tracking
+{{#if samples}}
+  - sample/{{app}}_design_system_sample_app
+  - sample/{{app}}_screens_sample_app
+{{/if}}
+
+# Version constraints for the whole workspace. Members declare these packages
+# without a version and resolve to the constraint below.
+dependencies:
+  dio: ^5.9.0
+  flutter_bloc: ^9.1.1
+  freezed_annotation: ^3.1.0
+  get_it: ^8.0.2
+  go_router: ^17.3.0
+  json_annotation: ^4.12.0
+  retrofit: ^4.7.2
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  build_runner: ^2.5.4
+  flutter_lints: ^6.0.0
+  # Flutter pins packages that decide which of the two majors resolves.
+  freezed: '>=3.2.3 <5.0.0'
+  json_serializable: ^6.11.1
+  melos: ^8.0.0
+  mocktail: ^1.0.4
+  retrofit_generator: ^10.0.0
+
+melos:
+  scripts:
+    bootstrap:
+      run: flutter pub get
+    clean:
+      run: dart run melos exec -- flutter clean && flutter pub get
+    # Runs build_runner only in the packages that depend on it. Never run a bare
+    # `build_runner build` at the workspace root: it walks the whole graph.
+    generate:
+      exec:
+        command: dart run build_runner build --delete-conflicting-outputs
+        orderDependents: true
+      packageFilters:
+        dependsOn: build_runner
+    # Errors and warnings fail. Notices, such as an API Flutter has just
+    # deprecated, are only shown.
+    analyze:
+      exec:
+        command: flutter analyze --no-fatal-infos
+        failFast: true
+    # Runs the unit tests of every package that has a test/ directory.
+    test:
+      exec:
+        command: flutter test --reporter failures-only
+        concurrency: 1
+        failFast: true
+      packageFilters:
+        dirExists: test

@@ -1,0 +1,65 @@
+import 'package:common/di/feature_module.dart';
+import 'package:common/di/get_it_instance.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+/// Mounts a screen's [FeatureModule] scope and provides its view model to the
+/// widget tree.
+///
+/// A page uses it instead of resolving dependencies itself:
+///
+/// ```dart
+/// FeatureProvider<HomeViewModel>(
+///   module: HomeModule.instance,
+///   onReady: (viewModel) => viewModel.load(),
+///   child: ...,
+/// )
+/// ```
+class FeatureProvider<VM extends StateStreamableSource<Object?>>
+    extends StatefulWidget {
+  const FeatureProvider({
+    super.key,
+    required this.module,
+    required this.child,
+    this.onReady,
+  });
+
+  final FeatureModule module;
+  final Widget child;
+
+  /// Called once with the resolved view model, right after it is created.
+  final void Function(VM viewModel)? onReady;
+
+  @override
+  State<FeatureProvider<VM>> createState() => _FeatureProviderState<VM>();
+}
+
+class _FeatureProviderState<VM extends StateStreamableSource<Object?>>
+    extends State<FeatureProvider<VM>> {
+  late final FeatureModule _module = widget.module;
+
+  @override
+  void initState() {
+    super.initState();
+    _module.pushScope();
+  }
+
+  @override
+  void dispose() {
+    _module.dropScope();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<VM>(
+      lazy: false,
+      create: (_) {
+        final viewModel = getIt<VM>();
+        widget.onReady?.call(viewModel);
+        return viewModel;
+      },
+      child: widget.child,
+    );
+  }
+}

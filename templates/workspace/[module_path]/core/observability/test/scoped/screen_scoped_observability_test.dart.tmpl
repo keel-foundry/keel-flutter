@@ -1,0 +1,99 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:observability/observability.dart';
+
+class ObservabilityProviderMock extends Mock implements ObservabilityProvider {}
+
+void main() {
+  late ObservabilityProviderMock providerMock;
+  late ScreenScopedObservability observability;
+
+  setUpAll(() {
+    registerFallbackValue(LogLevel.info);
+  });
+
+  setUp(() {
+    providerMock = ObservabilityProviderMock();
+    observability = ScreenScopedObservability(
+      provider: providerMock,
+      screenName: 'orders',
+    );
+  });
+
+  group('ScreenScopedObservability', () {
+    group('GIVEN a failure', () {
+      group('WHEN it is logged as an error', () {
+        test('THEN the screen name is added and the error is forwarded', () {
+          // Arrange
+          final error = Exception('request failed');
+
+          // Act
+          observability.error(
+            message: 'orders failed to load',
+            attributes: {'status_code': 500},
+            error: error,
+          );
+
+          // Assert
+          verify(
+            () => providerMock.log(
+              level: LogLevel.error,
+              message: 'orders failed to load',
+              attributes: {'status_code': 500, 'screen_name': 'orders'},
+              error: error,
+              stackTrace: null,
+            ),
+          ).called(1);
+        });
+      });
+    });
+
+    group('GIVEN a provider that throws', () {
+      group('WHEN a log is sent', () {
+        test('THEN the error does not reach the screen', () {
+          // Arrange
+          when(
+            () => providerMock.log(
+              level: any(named: 'level'),
+              message: any(named: 'message'),
+              attributes: any(named: 'attributes'),
+              error: any(named: 'error'),
+              stackTrace: any(named: 'stackTrace'),
+            ),
+          ).thenThrow(Exception('vendor down'));
+
+          // Act & Assert
+          expect(() => observability.info(message: 'hello'), returnsNormally);
+        });
+      });
+    });
+  });
+
+  group('ComponentScopedObservability', () {
+    group('GIVEN a component bound to a host screen', () {
+      group('WHEN it logs', () {
+        test('THEN the host screen and the component name are added', () {
+          // Arrange
+          final component = ComponentScopedObservability(
+            provider: providerMock,
+            componentName: 'banners',
+          );
+
+          // Act
+          component.bindToScreen('home').warn(message: 'banner image failed');
+
+          // Assert
+          verify(
+            () => providerMock.log(
+              level: LogLevel.warn,
+              message: 'banner image failed',
+              attributes: {'component_name': 'banners', 'screen_name': 'home'},
+              error: null,
+              stackTrace: null,
+            ),
+          ).called(1);
+        });
+      });
+    });
+  });
+}

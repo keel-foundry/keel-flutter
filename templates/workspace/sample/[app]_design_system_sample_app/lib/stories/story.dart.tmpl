@@ -1,0 +1,54 @@
+import 'package:flutter/widgets.dart';
+
+/// A single named variation of a component (for example "Enabled" or
+/// "Disabled").
+class StoryVariant {
+  const StoryVariant({
+    required this.name,
+    required this.builder,
+    this.description,
+  });
+
+  /// Short label shown above the sample.
+  final String name;
+
+  /// Optional usage hint or technical note about this variant.
+  final String? description;
+
+  /// Builds the live sample widget.
+  final WidgetBuilder builder;
+}
+
+/// Atomic Design layer of a component. It groups and filters the catalog and
+/// must match the folder of the component in the design system.
+enum StoryLayer {
+  atom('Atom'),
+  molecule('Molecule'),
+  organism('Organism');
+
+  const StoryLayer(this.label);
+
+  /// Human-readable label shown in the catalog.
+  final String label;
+}
+
+/// A component entry of the catalog: its name plus the variants that show how to
+/// use it.
+class Story {
+  const Story({
+    required this.name,
+    required this.layer,
+    required this.variants,
+    this.description,
+  });
+
+  /// Component name shown in the catalog list (for example `DsPrimaryButton`).
+  final String name;
+
+  final StoryLayer layer;
+
+  /// Optional one-line summary of what the component is for.
+  final String? description;
+
+  final List<StoryVariant> variants;
+}

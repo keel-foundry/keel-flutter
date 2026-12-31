@@ -1,0 +1,16 @@
+import 'package:common/common.dart';
+
+import '../../domain/model/{{snake}}_model.dart';
+
+abstract interface class {{pascal}}LocalDataSource {
+  /// The stored content, or null when it was never stored, has expired or was
+  /// cleared.
+  {{pascal}}Model? read();
+
+  /// The current session. Read it before calling the remote source and pass it
+  /// to [write].
+  SessionToken get session;
+
+  /// Stores [model] unless [session] ended in the meantime (sign-out).
+  void write({{pascal}}Model model, {required SessionToken session});
+}

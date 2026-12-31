@@ -1,0 +1,36 @@
+# {{app_title}}
+
+A Flutter workspace created with [Keel](https://github.com/keel-foundry/keel-flutter).
+
+## Layout
+
+```
+{{app}}/                 main app (host): wires features into the router
+{{module_path}}/core/
+  common/            Result, dependency injection, session cache
+  navigation/        go_router wrapper: AppRoute, FeatureNavigation, NavigationGraph
+  network/           Dio factory and Retrofit/JSON re-exports
+  design_system/     tokens and components ({{ds}}*)
+{{module_path}}/feature/    one package per feature, created with `keel feature`
+```
+
+## Getting started
+
+```bash
+flutter pub get                 # resolve the whole workspace
+dart run melos generate         # freezed / json_serializable / retrofit
+cd {{app}} && flutter run
+```
+
+## Creating things
+
+```bash
+keel feature <name> [--context <area>] [--local-source] [--with-tests]
+keel core <name>
+keel component <Name> --layer atoms|molecules|organisms
+keel doctor                     # checks the workspace against the conventions
+keel ai install                 # installs the playbooks for your AI tools
+```
+
+Read `AGENTS.md` (after `keel ai install`) or the Keel documentation for the
+architecture rules.

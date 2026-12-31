@@ -1,0 +1,51 @@
+/// The outcome of an operation that can fail: a [Success] with a value or an
+/// [Error] with an [Exception].
+///
+/// Repositories and data sources return it instead of throwing, so callers
+/// handle both cases explicitly:
+///
+/// ```dart
+/// switch (await repository.getContent()) {
+///   case Success(:final value):
+///     emit(state.setSuccess(value));
+///   case Error(:final error):
+///     emit(state.setError(error));
+/// }
+/// ```
+sealed class Result<T> {
+  const Result();
+
+  const factory Result.success(T value) = Success._;
+  const factory Result.error(Exception error) = Error._;
+
+  bool get isSuccess => this is Success<T>;
+  bool get isError => this is Error<T>;
+
+  T? get valueOrNull => switch (this) {
+    Success<T>(value: final value) => value,
+    Error<T>() => null,
+  };
+
+  Exception? get errorOrNull => switch (this) {
+    Success<T>() => null,
+    Error<T>(error: final error) => error,
+  };
+}
+
+final class Success<T> extends Result<T> {
+  const Success._(this.value);
+
+  final T value;
+
+  @override
+  String toString() => 'Result<$T>.success($value)';
+}
+
+final class Error<T> extends Result<T> {
+  const Error._(this.error);
+
+  final Exception error;
+
+  @override
+  String toString() => 'Result<$T>.error($error)';
+}

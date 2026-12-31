@@ -1,0 +1,9 @@
+{
+  "name": "keel-pr-policy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Branch name, PR title, source-to-target and PR size checks.",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

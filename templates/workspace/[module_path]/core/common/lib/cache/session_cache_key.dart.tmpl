@@ -1,0 +1,20 @@
+/// Identifies a [SessionCache] entry and the type it holds, so a read can only
+/// ask for the type the entry was written with.
+///
+/// Declare each key once, as a constant of the feature that owns the value:
+///
+/// ```dart
+/// static const cacheKey = SessionCacheKey<List<BannerModel>>(
+///   'banners',
+///   duration: Duration(minutes: 30),
+/// );
+/// ```
+///
+/// [name] must be unique across the app. [duration] bounds how long a stored
+/// value is served; without it, the value lives until the cache is cleared.
+final class SessionCacheKey<T extends Object> {
+  const SessionCacheKey(this.name, {this.duration});
+
+  final String name;
+  final Duration? duration;
+}

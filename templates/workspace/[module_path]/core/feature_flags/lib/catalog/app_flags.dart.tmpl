@@ -1,0 +1,17 @@
+import 'package:feature_flags/domain/feature_flag.dart';
+
+/// The catalog of every flag of the app.
+///
+/// Add a flag here, add it to [all], create the key in your vendor's console,
+/// and read it through `FeatureFlags`. The catalog test fails when [all] misses
+/// a flag or repeats a key.
+abstract final class AppFlags {
+  /// Example flag. Replace it with your first real flag.
+  static const FeatureFlag<bool> exampleFeature = FeatureFlag(
+    key: 'example_feature',
+    defaultValue: false,
+  );
+
+  /// Every flag declared above, in the same order.
+  static const List<FeatureFlag<Object>> all = [exampleFeature];
+}

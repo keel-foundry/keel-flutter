@@ -1,0 +1,111 @@
+import 'package:analytics/analytics.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class AnalyticsProviderMock extends Mock implements AnalyticsProvider {}
+
+void main() {
+  late AnalyticsProviderMock providerMock;
+  late ScreenScopedAnalytics analytics;
+
+  setUp(() {
+    providerMock = AnalyticsProviderMock();
+    analytics = ScreenScopedAnalytics(
+      provider: providerMock,
+      screenName: 'orders',
+      businessContext: BusinessContext.general,
+    );
+  });
+
+  group('ScreenScopedAnalytics', () {
+    group('GIVEN an event with its own parameters', () {
+      group('WHEN it is tracked', () {
+        test('THEN the screen context is added and cannot be overridden', () {
+          // Arrange
+          final event = AnalyticsEvent.selectContent(
+            contentType: ContentType.button,
+            itemId: 'orders_buy',
+          );
+
+          // Act
+          analytics.track(
+            event: event,
+            parameters: {AnalyticsParameter.screenName: 'forged'},
+          );
+
+          // Assert
+          verify(
+            () => providerMock.logEvent(
+              name: 'select_content',
+              parameters: {
+                'content_type': 'button',
+                'item_id': 'orders_buy',
+                'screen_name': 'orders',
+                'business_context': 'general',
+              },
+            ),
+          ).called(1);
+        });
+      });
+    });
+
+    group('GIVEN a null event', () {
+      group('WHEN it is tracked', () {
+        test('THEN nothing is sent', () {
+          // Act
+          analytics.track();
+
+          // Assert
+          verifyZeroInteractions(providerMock);
+        });
+      });
+    });
+
+    group('GIVEN a provider that throws', () {
+      group('WHEN an event is tracked', () {
+        test('THEN the error does not reach the screen', () {
+          // Arrange
+          when(
+            () => providerMock.logEvent(
+              name: any(named: 'name'),
+              parameters: any(named: 'parameters'),
+            ),
+          ).thenThrow(Exception('vendor down'));
+
+          // Act & Assert
+          expect(() => analytics.track(event: AnalyticsEvent.screenView), returnsNormally);
+        });
+      });
+    });
+  });
+
+  group('ComponentScopedAnalytics', () {
+    group('GIVEN a component bound to a host screen', () {
+      group('WHEN it tracks an event', () {
+        test('THEN the host screen and the component name are added', () {
+          // Arrange
+          final component = ComponentScopedAnalytics(
+            provider: providerMock,
+            businessContext: BusinessContext.general,
+            componentName: 'banners',
+          );
+
+          // Act
+          component.bindToScreen('home').track(event: AnalyticsEvent.screenView);
+
+          // Assert
+          verify(
+            () => providerMock.logEvent(
+              name: 'screen_view',
+              parameters: {
+                'component_name': 'banners',
+                'screen_name': 'home',
+                'business_context': 'general',
+              },
+            ),
+          ).called(1);
+        });
+      });
+    });
+  });
+}

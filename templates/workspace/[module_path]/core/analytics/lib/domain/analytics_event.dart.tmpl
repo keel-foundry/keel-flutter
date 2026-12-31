@@ -1,0 +1,43 @@
+import 'package:analytics/constants/analytics_event_name.dart';
+import 'package:analytics/constants/analytics_parameter.dart';
+import 'package:analytics/constants/content_type.dart';
+
+/// A product event: a [name] and its [parameters].
+///
+/// The screen, the business context and the component are added by the scoped
+/// tracker, so an event never carries them.
+class AnalyticsEvent {
+  const AnalyticsEvent({required this.name, this.parameters = const {}});
+
+  /// The screen was shown. Send it after the screen's request succeeded.
+  static const AnalyticsEvent screenView = AnalyticsEvent(
+    name: AnalyticsEventName.screenView,
+  );
+
+  /// The user selected a button, card or link.
+  factory AnalyticsEvent.selectContent({
+    required ContentType contentType,
+    required String itemId,
+  }) => AnalyticsEvent(
+    name: AnalyticsEventName.selectContent,
+    parameters: {
+      AnalyticsParameter.contentType: contentType.value,
+      AnalyticsParameter.itemId: itemId,
+    },
+  );
+
+  /// A button, card or link was shown to the user.
+  factory AnalyticsEvent.viewContent({
+    required ContentType contentType,
+    required String itemId,
+  }) => AnalyticsEvent(
+    name: AnalyticsEventName.viewContent,
+    parameters: {
+      AnalyticsParameter.contentType: contentType.value,
+      AnalyticsParameter.itemId: itemId,
+    },
+  );
+
+  final String name;
+  final Map<String, Object> parameters;
+}

@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:{{app}}_design_system_sample_app/main.dart';
+
+void main() {
+  group('DesignSystemSampleApp', () {
+    group('GIVEN the catalog is open', () {
+      group('WHEN it is rendered', () {
+        testWidgets('THEN it lists the registered components', (tester) async {
+          // Arrange
+          await tester.pumpWidget(const DesignSystemSampleApp());
+
+          // Assert
+          expect(find.text('Design System'), findsOneWidget);
+          expect(find.text('{{ds}}PrimaryButton'), findsOneWidget);
+        });
+      });
+
+      group('WHEN the user searches', () {
+        testWidgets('THEN the list is filtered', (tester) async {
+          // Arrange
+          await tester.pumpWidget(const DesignSystemSampleApp());
+
+          // Act
+          await tester.enterText(find.byType(TextField), 'button');
+          await tester.pump();
+
+          // Assert
+          expect(find.text('{{ds}}PrimaryButton'), findsOneWidget);
+        });
+
+        testWidgets('THEN an empty state is shown when nothing matches', (
+          tester,
+        ) async {
+          // Arrange
+          await tester.pumpWidget(const DesignSystemSampleApp());
+
+          // Act
+          await tester.enterText(find.byType(TextField), 'zzz-no-match');
+          await tester.pump();
+
+          // Assert
+          expect(find.text('No components found'), findsOneWidget);
+        });
+      });
+
+      group('WHEN the user taps a component', () {
+        testWidgets('THEN its variants are shown', (tester) async {
+          // Arrange
+          await tester.pumpWidget(const DesignSystemSampleApp());
+
+          // Act
+          await tester.tap(find.text('{{ds}}PrimaryButton'));
+          await tester.pumpAndSettle();
+
+          // Assert
+          expect(find.text('Enabled'), findsOneWidget);
+          expect(find.text('Disabled'), findsOneWidget);
+        });
+      });
+    });
+  });
+}
