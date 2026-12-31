@@ -42,7 +42,6 @@ jobs:
 
   # Creates a workspace with every generator, then analyzes and tests it.
   e2e:
-    needs: cli
     strategy:
       fail-fast: false
       matrix:
