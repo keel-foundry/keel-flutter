@@ -20,7 +20,7 @@ not carry over to the next.
 ## Safety rules
 
 - Never commit secrets or credential files (`.env*`, keystores, tokens, private keys).
-- Never run destructive git commands unless explicitly asked: `push --force`, `reset --hard`, `clean -f`, deleting branches, re-tagging.
+- Never run destructive git commands unless explicitly asked: `push --force`, `reset --hard`, `clean -f`, deleting a branch that was not merged, re-tagging.
 - Never edit `.github/workflows/` without flagging it and getting approval: those files usually need a specific reviewer.
 - The developer decides what goes in. Do not `git add .` blindly: stage the files of the agreed change. Do not "fix" unrelated code. Prefer new commits over `--amend`; amend only your own unpushed commits when asked.
 
@@ -65,8 +65,17 @@ A feature normally starts from `develop`. When it depends on another feature who
 1. `gh auth status` must be logged in; otherwise guide the developer, never bypass.
 2. Check the branch against the table above and the title against the pattern.
 3. Derive the description from `git diff <base>..HEAD`, not from commit messages. If a commit message contradicts the diff, the diff wins.
-4. Body: ticket link, description, evidence (screenshots or recordings, only if the developer provides them: never invent them), feature flag info (only if the developer provides it).
-5. Show the preview; after "ok", write the body to a temporary file and run `gh pr create --base <target> --title "<title>" --body-file <file>`. Remove the file afterwards.
+4. If the change makes the README wrong or incomplete (a command, a requirement, a feature it shows), update it in the same PR, in every language it exists in. A change the README does not show needs no edit there.
+5. Body: ticket link, description, evidence (screenshots or recordings, only if the developer provides them: never invent them), feature flag info (only if the developer provides it).
+6. Show the preview; after "ok", write the body to a temporary file and run `gh pr create --base <target> --title "<title>" --body-file <file>`. Remove the file afterwards.
+
+## Flow: after the merge
+
+The branch of a merged PR is deleted; `main`, `develop` and any other long-lived branch never are.
+
+1. Turn it on once per repository, with the owner's approval: Settings > General > **Automatically delete head branches**, or `gh repo edit <owner>/<repo> --delete-branch-on-merge`. Protect the long-lived branches from deletion first, because they can also be the source of a PR.
+2. Confirm that the PR is merged (`gh pr view <number> --json state`) and that the remote branch is gone. GitHub may not delete it when the merge was made outside its button: then `git push origin --delete <branch>`.
+3. `git switch <base>`, `git pull --ff-only`, `git fetch --prune`, `git branch -d <branch>`. If `-d` refuses, there are commits that were not merged, or the merge was a squash: compare with the PR before doing anything else, and never go straight to `-D`.
 
 ## Flow: back merge (`main` -> `develop`)
 

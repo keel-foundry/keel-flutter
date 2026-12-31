@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Added
+
+- Skill `project-kickoff`: takes a new app from the idea to the first task, in
+  order (product, map of screens, layout, technology, tasks), with a template for
+  the blueprint of the screens.
+
+### Changed
+
+- Skill `git-flow-assistant`: the branch of a merged pull request is deleted, and
+  how to do it safely; the README is updated in the pull request that affects it.
+
 ## 0.1.0 - 2026-12-31
 
 First public version.

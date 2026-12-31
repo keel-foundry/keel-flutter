@@ -53,7 +53,9 @@ already points to the team.
 ## Repository options
 
 - Settings > General > Pull Requests: allow only the merge method you want (squash
-  is the simplest to read) and enable **Automatically delete head branches**.
+  is the simplest to read) and enable **Automatically delete head branches**
+  (`gh repo edit <owner>/<repo> --delete-branch-on-merge`). The ruleset above keeps
+  the long-lived branches safe from it.
 - Settings > Actions > General: set "Workflow permissions" to **Read repository
   contents**, and "Fork pull request workflows from outside collaborators" to
   **Require approval for all outside collaborators**, so a fork's workflow does not

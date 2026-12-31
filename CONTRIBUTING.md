@@ -31,7 +31,7 @@ Run the CLI from the checkout with `dart run bin/keel.dart <command>`, or set
 - **Playbooks stay tool-neutral.** No references to one assistant's features inside a skill. Tool differences belong in `lib/src/ai_installer.dart`.
 - **No company, product or personal names** in templates, skills or tests. Use neutral examples (`orders`, `profile`, `com.example`).
 - **Tests:** English `GIVEN / WHEN / THEN` groups, `// Arrange`, `// Act`, `// Assert`.
-- Update `CHANGELOG.md` under "Unreleased".
+- Update `CHANGELOG.md` under "Unreleased", and `README.md` and `README.pt-BR.md` when the change affects what they show.
 
 ## Pull requests
 

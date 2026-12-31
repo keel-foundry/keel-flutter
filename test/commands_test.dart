@@ -301,6 +301,10 @@ void main() {
               isTrue);
           expect(exists('CLAUDE.md'), isTrue);
           expect(exists('.agents/skills/unit-test-generator/SKILL.md'), isTrue);
+          expect(
+              exists('.claude/skills/project-kickoff/references/'
+                  'blueprint-template.md'),
+              isTrue);
           expect(exists('.github/copilot-instructions.md'), isTrue);
           expect(exists('.cursor/rules/keel-architecture.mdc'), isTrue);
           expect(exists('AGENTS.md'), isTrue);

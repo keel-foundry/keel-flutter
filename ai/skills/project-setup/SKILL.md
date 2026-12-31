@@ -42,6 +42,9 @@ The app name is not hardcoded anywhere in the generators: they read `app` from t
 
 ## New project flow
 
+If the product, the screens and the technology are not decided and written yet,
+start with the skill `project-kickoff`. This flow is what comes after it.
+
 1. Ask for the app name (`snake_case`), the organization and the AI tools in use.
 2. Run `keel init`. It runs `flutter create` for the platform folders, writes the workspace and runs `flutter pub get`.
 3. Create the first feature with `keel feature`, then `dart run melos generate` and `flutter run` from the app directory.

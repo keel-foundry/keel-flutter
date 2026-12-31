@@ -180,8 +180,12 @@ markers, so your own text stays. Skill and rule files are tracked in
 
 Bundled skills: `feature-module-generator`, `core-module-generator`,
 `component-generator`, `unit-test-generator`, `tracking-assistant`,
-`feature-flags-assistant`, `project-setup`, `git-flow-assistant`,
-`github-release-creator`, `changelog-writer`.
+`feature-flags-assistant`, `project-kickoff`, `project-setup`,
+`git-flow-assistant`, `github-release-creator`, `changelog-writer`.
+
+To start an app from an idea, use `project-kickoff` before `keel init`: it decides
+the product, the map of the screens, the layout, the technology and the tasks, in
+that order, and writes each one in `docs/`.
 
 ## CI
 

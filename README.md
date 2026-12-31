@@ -47,6 +47,8 @@ A ship's keel holds it steady while wind, waves and cargo change. Here that is t
 
 Your AI assistant gets the same rules as your team. They are written once, and `keel ai install` puts them where each tool reads. What you write in those files stays when you update.
 
+**Starting from an idea?** Ask your assistant to use the [`project-kickoff`](ai/skills/project-kickoff/SKILL.md) playbook. It goes in order, and waits for your ok at each step: product, map of the screens, layout, technology, tasks, and only then code. Each step becomes a page in your `docs/`.
+
 <img src="docs/images/playbooks.png" width="100%" alt="Where the skills and rules go for Claude Code, Kiro, GitHub Copilot, Cursor, Codex and others">
 
 ## <img src="docs/images/icon-plug.png" width="32" align="top" alt=""> Yours from the first day

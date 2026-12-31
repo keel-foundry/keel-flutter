@@ -181,9 +181,13 @@ que use `--force`.
 
 Skills incluídas: `feature-module-generator`, `core-module-generator`,
 `component-generator`, `unit-test-generator`, `tracking-assistant`,
-`feature-flags-assistant`, `project-setup`, `git-flow-assistant`,
-`github-release-creator`, `changelog-writer`. Elas estão em inglês, junto com as
-regras.
+`feature-flags-assistant`, `project-kickoff`, `project-setup`,
+`git-flow-assistant`, `github-release-creator`, `changelog-writer`. Elas estão em
+inglês, junto com as regras.
+
+Para começar um app a partir de uma ideia, use a `project-kickoff` antes do
+`keel init`: ela define o produto, o mapa das telas, o layout, a tecnologia e as
+tarefas, nessa ordem, e escreve cada um em `docs/`.
 
 ## CI
 
