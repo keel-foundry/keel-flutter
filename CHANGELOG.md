@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-31
+
+First public version.
+
 ### Added
 
 - `keel init`, `keel feature`, `keel core`, `keel component`, `keel doctor`,
