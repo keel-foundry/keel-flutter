@@ -1,213 +1,76 @@
-# Keel
+<h1 align="center">
+  <img src="docs/images/banner.png" width="100%" alt="Keel: the backbone of a Flutter app, modular, tested and steady">
+</h1>
 
-**A keel for Flutter apps**: an opinionated modular architecture, a CLI that
-scaffolds it, and playbooks that teach AI coding assistants to follow it.
+<p align="center"><img src="docs/images/badges.png" height="30" alt="Flutter 3.44 or newer, Dart 3.12 or newer, for Windows, macOS and Linux, MIT license"></p>
 
-[Português](README.pt-BR.md)
+<p align="center"><strong>Start a Flutter app on a structure that holds, and keep it that way as it grows.</strong></p>
 
-## Why "Keel"
+<p align="center">
+  <a href="#one-structure">One structure</a> &nbsp;·&nbsp;
+  <a href="#one-command">One command</a> &nbsp;·&nbsp;
+  <a href="#playbooks">Playbooks for AI</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Getting started</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Full guide</a> &nbsp;·&nbsp;
+  <a href="README.pt-BR.md">Português</a>
+</p>
 
-A keel is the structural beam along the bottom of a ship's hull. It gives the ship
-stability and keeps it on course while wind, waves and cargo change. That is the
-role of the architecture in an app: the backbone that keeps the project steady
-and heading the same way as the team and the codebase grow.
+<img src="docs/images/features.png" width="100%" alt="What Keel gives you: a modular workspace, features in one command, a design system, playbooks for AI, no vendor inside, keel doctor, CI and pull request checks, and code that is yours">
 
-## What it is
+<a id="one-structure"></a>
 
-Starting a Flutter app well means making the same decisions every time: how to
-split packages, where state lives, how screens get their dependencies, how
-navigation, networking, analytics and feature flags are organized, and how to keep
-all of that consistent as the team and the code grow. Keel packages those
-decisions so you start from a working, tested structure instead of an empty
-project, and so people and AI assistants keep following it.
+## <img src="docs/images/icon-layers.png" width="32" align="top" alt=""> One structure
 
-It has three parts:
+A ship's keel holds it steady while wind, waves and cargo change. Here that is the core: small packages that every feature shares. Features never import each other, so each one can grow, or go, on its own.
 
-1. **A workspace template.** `keel init` creates a Dart pub workspace (managed with
-   Melos) with an app and the core modules every app needs.
-2. **Generators.** `keel feature`, `keel core` and `keel component` create the
-   files, register the package in the workspace and wire it into the app, with
-   alphabetical insertion so diffs stay small. `keel doctor` checks that the
-   conventions still hold.
-3. **Playbooks for AI tools.** Skills and rules written once in the open Agent
-   Skills format (`SKILL.md`) and installed in the layout each tool reads: Kiro,
-   Claude Code, GitHub Copilot, Cursor, Codex and anything that reads `AGENTS.md`.
+<img src="docs/images/structure.png" width="100%" alt="The workspace: the app on top, one package per feature in the middle, and the eight core modules at the bottom">
 
-### Your project owns the code
+<a id="one-command"></a>
 
-Keel is **not a library and not a dependency**. Nothing in your app imports from
-Keel, and Keel is never in your `pubspec.yaml`. The CLI generates the modules
-(`common`, `navigation`, `analytics`, ...) as ordinary packages inside your
-workspace, and from that moment they are yours: change, rename or delete anything.
-The guidelines in `ai/` describe what each module must provide, so you or your AI
-assistant can also write your own version without using the generators. Upgrading
-Keel never changes your code; read the [CHANGELOG](CHANGELOG.md) and apply what
-you want.
+## <img src="docs/images/icon-terminal.png" width="32" align="top" alt=""> One command
 
-### Vendor independence
+`keel feature` writes every layer of a screen, with its route and tests, and connects it to the app.
 
-Analytics, logging and feature flags are **contracts, not SDKs**. The modules
-`analytics`, `observability` and `feature_flags` define a provider interface and
-ship a no-op and a debug implementation. Your app implements the interface with
-the SDK you choose (Firebase, Sentry, Datadog, LaunchDarkly, ...) and registers it
-in one file. Features only talk to the contract, so swapping a vendor never
-touches a feature. See [docs/plugging-providers.md](docs/plugging-providers.md).
+<img src="docs/images/terminal.png" width="100%" alt="The output of keel feature orders: 16 files created and the feature registered in the app">
 
-### Stack and architecture
+<table>
+  <tr>
+    <td width="33%" valign="top"><b><code>keel component</code></b><br>A design system component, with its test and its page in the storybook.</td>
+    <td width="33%" valign="top"><b><code>keel core</code></b><br>A module without screens, for what several features share.</td>
+    <td width="33%" valign="top"><b><code>keel doctor</code></b><br>Checks that the project still follows the conventions.</td>
+  </tr>
+</table>
 
-Clean Architecture adapted to feature modules. `flutter_bloc` (Cubit),
-`get_it` (one DI scope per screen), `go_router`, `dio` with `retrofit`, and
-`freezed`. The rules are in [`ai/rules/architecture.md`](ai/rules/architecture.md)
-and [`ai/rules/code-style.md`](ai/rules/code-style.md): the same text the AI
-tools receive.
+<a id="playbooks"></a>
 
-## Install
+## <img src="docs/images/icon-spark.png" width="32" align="top" alt=""> Playbooks for AI
 
-Requires Dart 3.12+ and Flutter 3.44+ (the generated project targets them), on
-Windows, macOS or Linux. Last tested with Flutter 3.50.0, on Windows.
+Your AI assistant gets the same rules as your team. They are written once, and `keel ai install` puts them where each tool reads. What you write in those files stays when you update.
+
+<img src="docs/images/playbooks.png" width="100%" alt="Where the skills and rules go for Claude Code, Kiro, GitHub Copilot, Cursor, Codex and others">
+
+## <img src="docs/images/icon-plug.png" width="32" align="top" alt=""> Yours from the first day
+
+Keel is a tool, not a library: nothing in your app imports it, and updating Keel never changes your code. Analytics, logs and feature flags are contracts, so you [plug in the service you want](docs/plugging-providers.md) without touching a feature.
+
+<a id="getting-started"></a>
+
+## <img src="docs/images/icon-download.png" width="32" align="top" alt=""> Getting started
+
+With Flutter 3.44 or newer. Last tested with 3.50.0, on Windows.
 
 ```bash
 dart pub global activate --source git https://github.com/keel-foundry/keel-flutter
-keel --version
-```
-
-Make sure the pub cache `bin` directory is on your `PATH`
-(`~/.pub-cache/bin`). To run from a checkout instead:
-`dart run bin/keel.dart <command>`.
-
-## Quick start
-
-```bash
-keel init my_app --org com.acme --ai kiro,claude --ci
+keel init my_app --org com.acme --ai claude,copilot --ci
 cd my_app
 keel feature orders --context sales --with-tests
-dart run melos generate          # freezed, json_serializable, retrofit
-dart run melos analyze
-dart run melos test
+flutter pub get
+dart run melos generate
 cd my_app && flutter run
 ```
 
-`keel init` runs `flutter create` for the Android and iOS folders and
-`flutter pub get`. With FVM, pass `--flutter "fvm flutter"`. Set the API address
-with `--dart-define=API_BASE_URL=https://api.example.com`.
+If `keel` is not found, add `~/.pub-cache/bin` to your `PATH` (on Windows, `%LOCALAPPDATA%\Pub\Cache\bin`). The [full guide](docs/guide.md) has every command and option.
 
-## Commands
+---
 
-| Command | What it does |
-| --- | --- |
-| `keel init <app_name>` | New workspace. Options: `--org`, `--module-path`, `--ds-prefix`, `--ai`, `--ci`, `--no-samples`, `--no-platforms`, `--no-pub-get`, `--flutter`. |
-| `keel feature <name>` | Feature package with data, domain, presentation and DI layers, its route, screen tracking and the wiring. `--context`, `--business-context`, `--local-source`, `--with-tests`, `--no-app-wiring`. |
-| `keel core <name>` | Module without screens. `--path` puts it in another directory of the project. |
-| `keel component <Name> --layer atoms\|molecules\|organisms` | Design system component, barrel export, widget test and its story in the storybook. |
-| `keel doctor` | Checks the workspace list, the app wiring and the feature import rule. Exit code 1 on problems. |
-| `keel ai install\|update\|list` | Installs the skills and rules for your AI tools. |
-| `keel ci` | Installs the GitHub Actions workflows and the PR policy under `.github/`. |
-
-## What `keel init` creates
-
-```
-my_app/                      workspace root
-├── keel.yaml                the project configuration
-├── pubspec.yaml             workspace members and dependency constraints
-├── my_app/                  the app: router, CoreAppModule (vendors are plugged here)
-└── module/
-    ├── core/
-    │   ├── common/          Result, runCatching, FeatureModule, FeatureProvider, SessionCache
-    │   ├── navigation/      AppRoute, FeatureNavigation, GoRouteWithArgs, NavigationGraph
-    │   ├── network/         NetworkClient (Dio), Retrofit and JSON re-exports
-    │   ├── design_system/   tokens and components
-    │   ├── analytics/       events, scoped trackers, AnalyticsProvider contract
-    │   ├── observability/   logs, scoped loggers, ObservabilityProvider contract
-    │   ├── tracking/        composes analytics and observability for a screen
-    │   └── feature_flags/   typed flag catalog, FeatureFlags, FlagsProvider contract
-    └── feature/
-        └── sales/orders/    one package per feature
-└── sample/
-    ├── my_app_design_system_sample_app/   storybook: a catalog of the design system components
-    └── my_app_screens_sample_app/         placeholder for a catalog of the app's screens
-```
-
-Every project gets its own copy of the sample apps. They are development tools:
-they depend on the design system, and nothing depends on them.
-
-A generated feature (`keel feature orders`) contains:
-
-```
-lib/
-├── core/navigation/orders_navigation.dart       its routes
-└── screen/orders/
-    ├── data/       response, mapper, service (Retrofit), repository implementation
-    ├── domain/     model, repository contract
-    ├── presentation/  page, view model (Cubit), state (freezed)
-    └── di/         FeatureModule: dependencies and tracking of the screen
-```
-
-## Configuration
-
-One file, `keel.yaml`, at the workspace root:
-
-```yaml
-keel: 0.1.0
-app: my_app          # directory and package name of the main app
-org: com.acme
-module_path: module  # holds core/ and feature/
-ds_prefix: Ds        # class prefix of design system classes (DsButton)
-ai_tools: [kiro, claude]
-```
-
-Nothing in the generators depends on a hardcoded app name: they read it from this
-file.
-
-## AI tools
-
-```bash
-keel ai install --tools kiro,claude,copilot,cursor,agents
-keel ai update           # after upgrading Keel
-```
-
-| Tool | Skills | Rules |
-| --- | --- | --- |
-| `agents` (Codex and any `AGENTS.md` reader) | `.agents/skills/` | `AGENTS.md` |
-| `kiro` | `.kiro/skills/` | `.kiro/steering/keel-*.md` |
-| `claude` | `.claude/skills/` | `CLAUDE.md` |
-| `copilot` | `.agents/skills/` | `.github/copilot-instructions.md` |
-| `cursor` | `.agents/skills/` | `.cursor/rules/keel-*.mdc` |
-
-Instruction files are updated only between the `keel:begin` and `keel:end`
-markers, so your own text stays. Skill and rule files are tracked in
-`.keel/manifest.json`: if you edit one, `keel ai update` skips it unless you pass
-`--force`.
-
-Bundled skills: `feature-module-generator`, `core-module-generator`,
-`component-generator`, `unit-test-generator`, `tracking-assistant`,
-`feature-flags-assistant`, `project-setup`, `git-flow-assistant`,
-`github-release-creator`, `changelog-writer`.
-
-## CI
-
-`keel ci` copies `ci.yml` (format check, analyze, test) and `pr-standards.yml`
-to `.github/workflows/`, and the PR policy to `.github/pr-policy/`. The policy
-checks the branch name, the PR title, the allowed source and target branches and
-the PR size, all configurable in `policy.config.json`. See
-[pr-policy/README.md](pr-policy/README.md).
-
-## Developing Keel
-
-```bash
-dart pub get
-dart test
-dart analyze
-(cd pr-policy && node --test)
-bash tool/e2e.sh     # builds a full workspace and analyzes and tests it (needs Flutter)
-```
-
-## Contributing
-
-Keel is meant to grow with its users. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
-the [ROADMAP](ROADMAP.md). Good first contributions: a provider package for a
-vendor, a new playbook, a generator option, a `keel doctor` rule, or support for
-another AI tool.
-
-## License
-
-[MIT](LICENSE)
+<sub>Built on flutter_bloc, get_it, go_router, dio, retrofit, freezed and Melos. Ideas and fixes are welcome: see [CONTRIBUTING](CONTRIBUTING.md) and the [ROADMAP](ROADMAP.md). [MIT](LICENSE) license.</sub>

@@ -51,4 +51,4 @@ repository settings that enforce this are in
 
 1. Add its name to `aiToolNames` in `lib/src/ai_installer.dart`.
 2. Map where it reads skills and instructions in `installAi`.
-3. Add a test in `test/commands_test.dart` and a row in the README table.
+3. Add a test in `test/commands_test.dart` and a row in the table of `docs/guide.md`.
