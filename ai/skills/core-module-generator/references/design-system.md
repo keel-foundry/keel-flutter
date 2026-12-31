@@ -49,7 +49,7 @@ depends only on `flutter`.
 - Provide a semantic label for any control that has only an icon.
 - Text colors keep a contrast ratio of at least 4.5:1 on their background (3:1 for
   large text). Do not convey state by color alone.
-- Respect the user's text scale: layouts must not break at 1.5x text size.
+- Respect the user's text scale: layouts must not break at 2x text size (WCAG 1.4.4).
 
 **Evolution**
 - Prefer adding an optional parameter over changing behavior. To remove or rename

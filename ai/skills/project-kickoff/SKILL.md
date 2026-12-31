@@ -56,7 +56,8 @@ An app without screens (a command, a service) gets the journeys only.
 1. Start with the most important screen. Draw two or three different versions and let the owner choose.
 2. Draw the others in the look of the chosen one.
 3. Check each drawing on a small and a large screen, in portrait and landscape, with large text, and in the empty, loading and error states.
-4. Save the approved picture next to the blueprint. A drawing that was not approved does not stay in the documents.
+4. Review the drawings with the skill `design-review` before the owner sees them: 9 or more in every area, aiming for 10.
+5. Save the approved picture next to the blueprint. A drawing that was not approved does not stay in the documents.
 
 ### 4. Technology
 

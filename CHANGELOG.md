@@ -7,6 +7,9 @@
 - Skill `project-kickoff`: takes a new app from the idea to the first task, in
   order (product, map of screens, layout, technology, tasks), with a template for
   the blueprint of the screens.
+- Skill `design-review`: grades a drawing or a finished screen from 0 to 10 against
+  published usability and accessibility criteria, with what to fix to reach at least
+  9. `project-kickoff` uses it before a layout is approved.
 
 ### Changed
 

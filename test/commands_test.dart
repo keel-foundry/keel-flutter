@@ -305,6 +305,8 @@ void main() {
               exists('.claude/skills/project-kickoff/references/'
                   'blueprint-template.md'),
               isTrue);
+          expect(exists('.claude/skills/design-review/references/criteria.md'),
+              isTrue);
           expect(exists('.github/copilot-instructions.md'), isTrue);
           expect(exists('.cursor/rules/keel-architecture.mdc'), isTrue);
           expect(exists('AGENTS.md'), isTrue);

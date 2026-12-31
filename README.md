@@ -49,6 +49,8 @@ Your AI assistant gets the same rules as your team. They are written once, and `
 
 **Starting from an idea?** Ask your assistant to use the [`project-kickoff`](ai/skills/project-kickoff/SKILL.md) playbook. It goes in order, and waits for your ok at each step: product, map of the screens, layout, technology, tasks, and only then code. Each step becomes a page in your `docs/`.
 
+**Is the screen good enough?** The [`design-review`](ai/skills/design-review/SKILL.md) playbook grades a drawing or a finished screen from 0 to 10, against published usability and accessibility criteria, and says what to fix. The target is 9 or more in every area.
+
 <img src="docs/images/playbooks.png" width="100%" alt="Where the skills and rules go for Claude Code, Kiro, GitHub Copilot, Cursor, Codex and others">
 
 ## <img src="docs/images/icon-plug.png" width="32" align="top" alt=""> Yours from the first day

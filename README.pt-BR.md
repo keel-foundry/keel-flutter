@@ -181,13 +181,17 @@ que use `--force`.
 
 Skills incluídas: `feature-module-generator`, `core-module-generator`,
 `component-generator`, `unit-test-generator`, `tracking-assistant`,
-`feature-flags-assistant`, `project-kickoff`, `project-setup`,
+`feature-flags-assistant`, `project-kickoff`, `design-review`, `project-setup`,
 `git-flow-assistant`, `github-release-creator`, `changelog-writer`. Elas estão em
 inglês, junto com as regras.
 
 Para começar um app a partir de uma ideia, use a `project-kickoff` antes do
 `keel init`: ela define o produto, o mapa das telas, o layout, a tecnologia e as
 tarefas, nessa ordem, e escreve cada um em `docs/`.
+
+Para saber se uma tela está boa, use a `design-review` no desenho e de novo na tela
+pronta: ela dá nota de 0 a 10 a oito áreas, com critérios publicados, e diz o que
+corrigir. A meta é 9 ou mais em todas.
 
 ## CI
 
