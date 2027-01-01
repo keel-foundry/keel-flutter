@@ -56,6 +56,21 @@ From Jakob Nielsen (Nielsen Norman Group), with what to look for on a phone.
 - With reduced motion on, does the screen say the same without the animation?
 - With long names, missing pictures and another language, does the layout hold?
 
+## The same thing, the same way
+
+One screen alone can look right and still not match the others. With more than one
+screen ready, put them side by side and compare:
+
+- **Gestures.** A tap does the main thing of the item, and a long press opens the
+  same menu as its "more" icon. Both hold on every screen.
+- **Undo.** What changes something the person keeps is said in a message that can
+  take it back. Taking it back keeps what was changed after it.
+- **Top of the screen.** Title, way back and actions in the same place.
+- **Order.** The same tabs, filters and menu options in the same order.
+- **Empty, loading and error.** The same look, with the next step.
+- **Words.** One name for each thing, and one explanation for each task.
+- **Sizes.** The same role in the same size of text, from the design system.
+
 ## A gesture that nobody sees
 
 A swipe or a long press is a shortcut, never the only way. Before adding a button

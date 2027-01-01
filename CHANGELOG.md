@@ -12,6 +12,8 @@
   9. `project-kickoff` uses it before a layout is approved.
 - Skill `project-kickoff`: how to keep `docs/history.md`, the story of what changed,
   why, and what was tried and refused, with a template.
+- Skill `design-review`: how to compare the screens with each other, so that each
+  action works the same way everywhere.
 
 ### Changed
 
