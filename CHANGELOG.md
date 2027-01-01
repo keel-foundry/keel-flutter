@@ -10,6 +10,8 @@
 - Skill `design-review`: grades a drawing or a finished screen from 0 to 10 against
   published usability and accessibility criteria, with what to fix to reach at least
   9. `project-kickoff` uses it before a layout is approved.
+- Skill `project-kickoff`: how to keep `docs/history.md`, the story of what changed,
+  why, and what was tried and refused, with a template.
 
 ### Changed
 

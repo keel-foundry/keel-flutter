@@ -305,6 +305,10 @@ void main() {
               exists('.claude/skills/project-kickoff/references/'
                   'blueprint-template.md'),
               isTrue);
+          expect(
+              exists('.claude/skills/project-kickoff/references/'
+                  'history-template.md'),
+              isTrue);
           expect(exists('.claude/skills/design-review/references/criteria.md'),
               isTrue);
           expect(exists('.github/copilot-instructions.md'), isTrue);

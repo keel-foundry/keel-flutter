@@ -76,3 +76,25 @@ An app without screens (a command, a service) gets the journeys only.
 A change that adds, removes or connects a screen updates `docs/blueprint.md` in
 the same pull request. If the app and the blueprint disagree, say so and ask
 which one is right.
+
+## Keeping the history
+
+`docs/history.md` tells how the product got to what it is. Without it, what was
+tried and refused is lost, and someone proposes it again. Copy
+`references/history-template.md` when the first version exists or when its first
+layout is approved, whichever comes first.
+
+- **When to add:** a round of changes is approved, a version comes out, or something that existed is taken out. In the same pull request.
+- **What to write:** what it was, what it became and why, in a few lines. Include what was refused, with the reason the owner gave.
+- **Pictures:** before and after, for what people see. Say what is built and what is only drawn.
+- **Never invent a reason.** Take it from the tasks, the pull requests and the owner's words. If nobody wrote it down, ask, or write that it is not known.
+- A step is not rewritten later. A choice that changes is a new step.
+
+It does not repeat its neighbors, it links to them:
+
+| Document | Answers |
+| --- | --- |
+| `docs/blueprint.md` | How must the app be today? |
+| `docs/decisions/` | Why was this technology or rule chosen, and what were the options? |
+| `docs/history.md` | How did we get here, and what did not work? |
+| Changelog | What came out in this version? |

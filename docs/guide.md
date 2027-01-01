@@ -185,7 +185,8 @@ Bundled skills: `feature-module-generator`, `core-module-generator`,
 
 To start an app from an idea, use `project-kickoff` before `keel init`: it decides
 the product, the map of the screens, the layout, the technology and the tasks, in
-that order, and writes each one in `docs/`.
+that order, and writes each one in `docs/`. It also says how to keep
+`docs/history.md`: what changed, why, and what was tried and refused.
 
 To know if a screen is good, use `design-review` on the drawing and again on the
 finished screen: it grades eight areas from 0 to 10 against published criteria and
